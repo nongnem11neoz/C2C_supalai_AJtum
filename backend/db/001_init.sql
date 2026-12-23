@@ -1,8 +1,0 @@
-CREATE TABLE IF NOT EXISTS tasks (
-  id UUID PRIMARY KEY,
-  title VARCHAR(120) NOT NULL,
-  status TEXT NOT NULL DEFAULT 'TODO' CHECK (status IN ('TODO', 'DONE')),
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS tasks_created_at_idx ON tasks (created_at DESC);
