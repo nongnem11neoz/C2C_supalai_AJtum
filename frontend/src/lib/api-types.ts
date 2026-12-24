@@ -1620,6 +1620,88 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/me/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ScheduleResponse"];
+                        "application/json": components["schemas"]["ScheduleResponse"];
+                        "text/json": components["schemas"]["ScheduleResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/me/schedule/{itemId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    itemId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ScheduleTickRequest"];
+                    "text/json": components["schemas"]["ScheduleTickRequest"];
+                    "application/*+json": components["schemas"]["ScheduleTickRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ScheduleItemView"];
+                        "application/json": components["schemas"]["ScheduleItemView"];
+                        "text/json": components["schemas"]["ScheduleItemView"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2115,6 +2197,54 @@ export interface components {
         };
         ResolveRequest: {
             note: null | string;
+        };
+        ScheduleGroup: {
+            kind: string;
+            /** Format: int32 */
+            weekNo: null | number;
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            isToday: boolean;
+            items: components["schemas"]["ScheduleItemView"][];
+        };
+        ScheduleItemView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date */
+            date: string;
+            /** Format: time */
+            startTime: string;
+            /** Format: time */
+            endTime: string;
+            title: string;
+            place: string;
+            done: boolean;
+            canTick: boolean;
+        };
+        ScheduleResponse: {
+            /** Format: date */
+            today: string;
+            /** Format: date */
+            startDate: string;
+            isFinished: boolean;
+            groups: components["schemas"]["ScheduleGroup"][];
+            todayItems: components["schemas"]["ScheduleItemView"][];
+            nextItem: null | components["schemas"]["ScheduleItemView"];
+            summary: null | components["schemas"]["ScheduleSummary"];
+        };
+        ScheduleSummary: {
+            /** Format: int32 */
+            tickedCount: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            feedbackCount: number;
+            knownPeople: components["schemas"]["KnownPerson"][];
+        };
+        ScheduleTickRequest: {
+            done: null | boolean;
         };
         /** @enum {unknown} */
         SlotState: "ready" | "at_risk" | "blocked";

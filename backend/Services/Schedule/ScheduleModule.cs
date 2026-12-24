@@ -5,6 +5,7 @@ public static class ScheduleModule
 {
     public static IServiceCollection AddSchedule(this IServiceCollection services)
     {
+        services.AddScoped<ScheduleService>();
         return services;
     }
 }

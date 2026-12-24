@@ -10,9 +10,10 @@ export default function Page() {
     <>
       <NewAnswersBanner />
       <MeHome />
+      {/* วันนี้ต้องทำอะไรต้องเห็นทันที จึงอยู่ใต้หัวข้อ "สวัสดี..." (decisions Phase 7 ข้อ 8) */}
+      <TodayCard />
       <WhereYouAreCard />
       <PeopleCard />
-      <TodayCard />
       <MissionsCard />
     </>
   );
