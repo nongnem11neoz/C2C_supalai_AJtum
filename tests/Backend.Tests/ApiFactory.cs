@@ -1,6 +1,7 @@
 using System.Net.Http.Json;
 using Backend.Data;
 using Backend.Data.Seed;
+using Backend.Services.NewHires;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -49,7 +50,7 @@ public class ApiFactory : WebApplicationFactory<Program>
         // กันพลาดไปล้างฐานข้อมูลที่ใช้พัฒนา
         if (db.Database.GetDbConnection().Database != TestDatabase)
             throw new InvalidOperationException("เทสต์ต้องใช้ฐานข้อมูล appdb_test เท่านั้น");
-        await DemoSeeder.ResetAsync(db);
+        await DemoSeeder.ResetAsync(db, scope.ServiceProvider.GetRequiredService<NewHireFactory>());
     }
 
     /// <summary>ได้ HttpClient ที่ล็อกอินเป็นผู้ใช้คนนั้นแล้ว (เก็บ cookie ให้เอง)</summary>

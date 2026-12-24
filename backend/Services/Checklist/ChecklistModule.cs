@@ -5,8 +5,9 @@ public static class ChecklistModule
 {
     public static IServiceCollection AddChecklist(this IServiceCollection services)
     {
-        // Phase 2 เปลี่ยนเป็นตัวจริง
-        services.AddScoped<IChecklistSync, NoChecklistSync>();
+        services.AddScoped<IChecklistSync, ChecklistSync>();
+        services.AddScoped<ChecklistService>();
+        services.AddScoped<DocumentService>();
         return services;
     }
 }

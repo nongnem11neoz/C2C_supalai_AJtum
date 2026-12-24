@@ -1,21 +1,26 @@
 # สถานะล่าสุด
 
-อัปเดต: 24 ธ.ค. 2569 11:27 น. | branch: `criminas/onboarding` | commit ล่าสุด: Phase 1 (ดู `git log -1`) ยังไม่ push
+อัปเดต: 24 ธ.ค. 2569 11:53 น. | branch: `criminas/onboarding` | commit ล่าสุด: Phase 2 (ยังไม่ push) ก่อนหน้าคือ `eeffad9` Phase 1 (push แล้วที่ `origin/criminas/onboarding` ยังไม่รวมเข้า `main`)
 
 ## ตอนนี้
-Phase 1 จบและ commit แล้ว รอผู้ใช้ push เอง และสั่งเริ่ม Phase 2 ในแชตใหม่
+Phase 2 เสร็จและ commit แล้วบน `criminas/onboarding` ยังไม่ push ยังไม่เริ่ม Phase 3
 
 ## เสร็จแล้ว
 - Phase 0: คำตอบอยู่ใน `docs/decisions.md`
-- Phase 1: คำสั่งรวม, ฐานข้อมูล 21 ตาราง, ข้อมูลตัวอย่าง, ล็อกอินจำลอง, นาฬิกาเดโม, เว็บ (login, หัวเว็บ, เมนู, แถบเดโม, หน้าเปล่าทุกเส้นทาง), Module ทุกฟีเจอร์, interface 3 ตัว รายละเอียดใน `docs/phase-1.md` ผู้ใช้ลองกดแล้ว รวม Shift+D และจอกว้าง 360px
+- Phase 1 (commit `eeffad9` push แล้ว): คำสั่งรวม, ฐานข้อมูล 21 ตาราง, ข้อมูลตัวอย่าง, ล็อกอินจำลอง, นาฬิกาเดโม, เว็บ (login, หัวเว็บ, เมนู, แถบเดโม, หน้าเปล่าทุกเส้นทาง), Module ทุกฟีเจอร์, interface 3 ตัว รายละเอียดใน `docs/phase-1.md` ผู้ใช้ลองกดแล้ว รวม Shift+D และจอกว้าง 360px
 
 ## เปลี่ยนล่าสุด
-- แพ็กเกจ 10.0.x เป็น patch ล่าสุด (OpenApi, EF Core Design, Mvc.Testing และ dotnet-ef 10.0.16, Npgsql 10.0.4) และเพิ่ม `Microsoft.EntityFrameworkCore.Relational` 10.0.16 ใน `backend/Backend.csproj` ให้เทสต์ได้ EF Core เวอร์ชันเดียวกับ API
-- เพิ่ม `.gitattributes` ที่ราก (`* text=auto eol=lf`) และแปลงไฟล์ที่เป็น CRLF เป็น LF แล้ว
+- Phase 2 (commit แล้ว ยังไม่ push): API F1 ครบ, จุดรับข้อมูลจาก Manpower, `/demo/finish-preparation`, `ChecklistSync` ตัวจริง, ข้อมูลตัวอย่างปาล์มและนัทครบ, หน้า `/hr`, `/hr/new-hires/[id]`, `/department`, `/me/documents`, ส่วนบนของ `/me`, ปุ่มเตรียมของในแถบเดโม, สมมติฐาน Manpower ใน README รายละเอียดใน `docs/phase-2.md`
+- แก้ก่อน commit: `ManpowerIntake` ตัดช่องว่างของ `externalId` ครั้งเดียวตอนเริ่ม ส่ง " NH-1002" ซ้ำได้ 200 แทน 500 (มีเทสต์)
+- คำตอบก่อนเริ่ม Phase 2 อยู่ใน `docs/decisions.md`
+- หน้า `/department` ซ่อนงานที่เสร็จแล้วของคนที่เริ่มงานไปแล้ว (ตัดสินใจเอง บอกไว้ใน `docs/phase-2.md`)
 
 ## ผลตรวจล่าสุด
-- 11:25 `npm run check` ผ่านครบ: ฐานข้อมูล Healthy, build API ผ่าน ไม่มีคำเตือนช่องโหว่ NU1902/NU1903, เทสต์ 57/57, typecheck ผ่าน, build เว็บผ่าน
-- ยังไม่ได้ลอง: `npm run setup` บนเครื่องที่เพิ่ง clone
+- 11:52 `npm run check` ผ่านครบ: ฐานข้อมูล Healthy, build API ผ่าน ไม่มีคำเตือนช่องโหว่, เทสต์ 84/84 (กฎ 51 + Phase 1 6 + Phase 2 27), typecheck ผ่าน, build เว็บผ่าน
+- ผู้ใช้ลองกดเองแล้ว รวมจอกว้าง 360px ใช้ได้
+- ลองใน Chrome แล้ว: แพรรับเมษา (10 งาน 5 กลุ่ม, ตารางมี 3 คน), หน้าปาล์มขึ้นเลยวันที่ควรเริ่มครบ 4 งาน, ก้องเห็นปาล์ม 3 เมษา 3 และเหตุผลที่รอ, ปาล์มส่งรูปแล้วนกเริ่มทำบัตรได้, ปุ่มเตรียมของให้เสร็จทั้งหมดใช้ได้, ไม่มี error ใน console
+- ไฟล์ที่เปลี่ยนไม่มี CRLF
+- ยังไม่ได้ลอง: `npm run setup` บนเครื่องที่เพิ่ง clone, ปุ้ยดูในหน้าเว็บ (หน้า `/manager` เป็นของ Phase 4 ตรวจผ่าน API แทน)
 
 ## ปัญหาที่ยังไม่แก้
 - พอร์ต 5432 ถูก container `se_dev2_db` ใช้อยู่ ห้ามปิด เครื่องนี้ใช้ 5433 แทน (`backend/.env` และ user-secrets)
@@ -24,4 +29,4 @@ Phase 1 จบและ commit แล้ว รอผู้ใช้ push เอ
 - ย้าย CI ไปที่ราก: รอถามเพื่อน
 
 ## ทำต่อไป
-ผู้ใช้ push `criminas/onboarding` และเปิด Pull Request เข้า `main` แล้วเริ่ม Phase 2 ในแชตใหม่เมื่อผู้ใช้สั่ง
+รอผู้ใช้สั่งก่อนเริ่ม Phase 3 (ห้าม push จนกว่าจะสั่ง)

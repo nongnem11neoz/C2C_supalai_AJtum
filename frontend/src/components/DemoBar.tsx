@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, TextField, Typography } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { usePathname } from "next/navigation";
 import { api } from "@/lib/api-client";
 import { thaiDate } from "@/lib/date";
 import { useMe, useMockLogin, type Me, type MockUserGroup } from "@/lib/session";
@@ -57,7 +58,11 @@ function DemoTools({ me }: { me: Me }) {
   };
   const advance = useMutation({ mutationFn: (date: string) => api("/demo/advance", "POST", { date }), ...onDone });
   const reset = useMutation({ mutationFn: () => api("/demo/reset", "POST"), ...onDone });
-  const busy = advance.isPending || reset.isPending;
+  const finish = useMutation({ mutationFn: (newHireId: string) => api("/demo/finish-preparation", "POST", { newHireId }), ...onDone });
+  const busy = advance.isPending || reset.isPending || finish.isPending;
+  // เตรียมของให้คนที่เปิดหน้าอยู่ ถ้าเป็นพนักงานใหม่ล็อกอินอยู่ก็เตรียมให้ตัวเอง
+  const pathname = usePathname();
+  const finishTarget = pathname.match(/\/new-hires\/([0-9a-f-]{36})/)?.[1] ?? me.newHireId ?? null;
 
   return (
     <Box
@@ -91,9 +96,14 @@ function DemoTools({ me }: { me: Me }) {
       >
         ไปวันที่เลือก
       </Button>
-      {/* ทำใน Phase 2 พร้อม API finish-preparation */}
-      <Button variant="outlined" size="small" sx={barButton} disabled>
-        เตรียมของให้เสร็จทั้งหมด
+      <Button
+        variant="outlined"
+        size="small"
+        sx={barButton}
+        disabled={busy || !finishTarget}
+        onClick={() => finishTarget && finish.mutate(finishTarget)}
+      >
+        เตรียมของให้เสร็จทั้งหมด{finishTarget ? "" : " (เปิดหน้าพนักงานใหม่ก่อน)"}
       </Button>
       <Button variant="outlined" size="small" sx={barButton} disabled={busy} onClick={() => setConfirmReset(true)}>
         เริ่มเดโมใหม่

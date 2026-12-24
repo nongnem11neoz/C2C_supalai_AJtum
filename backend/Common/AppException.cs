@@ -8,6 +8,12 @@ public sealed class AppException(int status, string code, string message) : Exce
 {
     public int Status => status;
     public string Code => code;
+
+    /// <summary>ข้อผิดพลาดรายช่อง ใช้เมื่อข้อมูลผ่านการตรวจรูปแบบแล้ว แต่ไม่ตรงกับข้อมูลในระบบ เช่น หาหัวหน้าไม่เจอ</summary>
+    public IDictionary<string, string[]>? Errors { get; init; }
+
+    public static AppException Field(string field, string message) =>
+        new(StatusCodes.Status400BadRequest, "VALIDATION", "ข้อมูลไม่ถูกต้อง") { Errors = new Dictionary<string, string[]> { [field] = [message] } };
 }
 
 public sealed class AppExceptionHandler(IProblemDetailsService problems) : IExceptionHandler
@@ -16,15 +22,13 @@ public sealed class AppExceptionHandler(IProblemDetailsService problems) : IExce
     {
         if (exception is not AppException app) return false;
         http.Response.StatusCode = app.Status;
-        return await problems.TryWriteAsync(new ProblemDetailsContext
+        var details = new ProblemDetails
         {
-            HttpContext = http,
-            ProblemDetails = new ProblemDetails
-            {
-                Status = app.Status,
-                Title = app.Message,
-                Extensions = { ["code"] = app.Code },
-            },
-        });
+            Status = app.Status,
+            Title = app.Message,
+            Extensions = { ["code"] = app.Code },
+        };
+        if (app.Errors is not null) details.Extensions["errors"] = app.Errors;
+        return await problems.TryWriteAsync(new ProblemDetailsContext { HttpContext = http, ProblemDetails = details });
     }
 }

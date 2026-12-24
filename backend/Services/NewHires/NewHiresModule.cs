@@ -5,6 +5,12 @@ public static class NewHiresModule
 {
     public static IServiceCollection AddNewHires(this IServiceCollection services)
     {
+        services.AddSingleton<NewHireFactory>();
+        services.AddScoped<NewHireAccess>();
+        services.AddScoped<InboxService>();
+        services.AddScoped<ManpowerIntake>();
+        services.AddScoped<NewHireQueries>();
+        services.AddScoped<StartDateService>();
         return services;
     }
 }

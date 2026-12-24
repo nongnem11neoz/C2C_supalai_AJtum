@@ -21,24 +21,25 @@ public static class SeedPeople
         Staff(NatUser, "นัท", "ณัฐพล รักงาน", UserRole.NewHire, null, "web", "QA Tester", "nattaphon.r@example.com"),
     ];
 
-    /// <summary>ปาล์มกับนัทรับเข้าแล้ว ส่วนงาน เอกสาร ตาราง และรอบ จะเติมใน Phase 2 ด้วย NewHireFactory</summary>
-    public static NewHire[] NewHires() =>
-    [
+    /// <summary>ปาล์มรับเข้าแล้ว 8 ม.ค. 2570 งาน เอกสาร ตาราง และรอบ สร้างด้วย NewHireFactory ใน DemoSeeder</summary>
+    public static NewHire Palm() =>
         new()
         {
             Id = Guid.CreateVersion7(), UserId = PalmUser, ManpowerExternalId = "NH-1001", RequestNo = "MP-2570-009",
             FirstName = "ปาล์ม", LastName = "ตั้งใจดี", Email = "palm.t@example.com", Phone = "080-000-1001",
             EmploymentType = "พนักงานประจำ", Position = "Frontend Developer", TeamCode = "web", Track = "office",
             ManagerId = Ake, StartDate = new(2027, 1, 18), AcceptedOn = new(2027, 1, 8), AcceptedById = Prae,
-        },
+        };
+
+    /// <summary>นัทรับเข้าแล้ว 5 ต.ค. 2569 เริ่มงาน 16 ต.ค. 2569 มีบอสเป็น Buddy</summary>
+    public static NewHire Nat() =>
         new()
         {
             Id = Guid.CreateVersion7(), UserId = NatUser, ManpowerExternalId = "NH-0987", RequestNo = "MP-2569-102",
             FirstName = "ณัฐพล", LastName = "รักงาน", Nickname = "นัท", Email = "nattaphon.r@example.com", Phone = "080-000-0987",
             EmploymentType = "พนักงานประจำ", Position = "QA Tester", TeamCode = "web", Track = "office",
             ManagerId = Ake, BuddyId = Boss, StartDate = new(2026, 10, 16), AcceptedOn = new(2026, 10, 5), AcceptedById = Prae,
-        },
-    ];
+        };
 
     /// <summary>เมษา รออยู่ใน inbox ให้ HR กดรับในเดโม</summary>
     public static ManpowerInboxItem[] Inbox() =>

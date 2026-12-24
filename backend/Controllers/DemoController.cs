@@ -18,6 +18,13 @@ public sealed class DemoController(DemoService demo) : ControllerBase
         return NoContent();
     }
 
+    [HttpPost("finish-preparation")]
+    public async Task<IActionResult> FinishPreparation(FinishPreparationRequest request)
+    {
+        await demo.FinishPreparationAsync(request.NewHireId);
+        return NoContent();
+    }
+
     [HttpPost("reset")]
     public async Task<IActionResult> Reset()
     {
