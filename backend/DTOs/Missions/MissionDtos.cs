@@ -38,7 +38,9 @@ public sealed record MissionView(
     string Code, string Title, string State, DateOnly? OpensOn, DateOnly? SubmittedOn,
     HelloNote? Hello, Day1Note? Day1Report, AskNote? AskManager, MeetNote? MeetThree);
 
-public sealed record MissionsResponse(int TicketsLeft, IReadOnlyList<MissionView> Missions);
+/// <summary>Segments คือช่องของวงล้อตอนนี้ (ว่างคือของหมด) Coupons คือคูปองของตัวเองเท่านั้น</summary>
+public sealed record MissionsResponse(
+    int TicketsLeft, IReadOnlyList<MissionView> Missions, IReadOnlyList<WheelSegmentView> Segments, IReadOnlyList<CouponView> Coupons);
 
 public sealed record MissionSubmitResponse(MissionView Mission, int TicketsLeft);
 

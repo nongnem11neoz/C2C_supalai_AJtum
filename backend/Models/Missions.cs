@@ -38,4 +38,6 @@ public class Coupon
     public required string PrizeName { get; set; }
     public required string Code { get; set; }
     public DateOnly IssuedOn { get; set; }
+    /// <summary>วันที่ HR ให้ของแล้ว ว่างคือยังไม่ได้รับ กันรหัสเดิมแลกซ้ำ</summary>
+    public DateOnly? RedeemedOn { get; set; }
 }

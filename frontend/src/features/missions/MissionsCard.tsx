@@ -24,7 +24,7 @@ export function MissionsCard() {
     return (
       <Box component="section" sx={{ my: 2, px: 2, py: 1.25, border: 1, borderColor: "divider", borderRadius: 2, display: "flex", flexWrap: "wrap", gap: 1, alignItems: "baseline" }}>
         <Typography>ทำภารกิจครบแล้ว · {tickets}</Typography>
-        <MuiLink component={Link} href={PATH}>ดูคำตอบที่ส่ง</MuiLink>
+        <MuiLink component={Link} href={d.ticketsLeft > 0 ? `${PATH}#wheel` : PATH}>{d.ticketsLeft > 0 ? "ไปหมุนวงล้อ" : "ดูคำตอบและคูปอง"}</MuiLink>
       </Box>
     );
   }

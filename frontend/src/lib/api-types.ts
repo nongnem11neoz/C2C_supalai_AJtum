@@ -1362,6 +1362,228 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/me/spin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["SpinResponse"];
+                        "application/json": components["schemas"]["SpinResponse"];
+                        "text/json": components["schemas"]["SpinResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/hr/prizes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["PrizeView"][];
+                        "application/json": components["schemas"]["PrizeView"][];
+                        "text/json": components["schemas"]["PrizeView"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PrizeCreateRequest"];
+                    "text/json": components["schemas"]["PrizeCreateRequest"];
+                    "application/*+json": components["schemas"]["PrizeCreateRequest"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["PrizeView"];
+                        "application/json": components["schemas"]["PrizeView"];
+                        "text/json": components["schemas"]["PrizeView"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/hr/prizes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PrizeUpdateRequest"];
+                    "text/json": components["schemas"]["PrizeUpdateRequest"];
+                    "application/*+json": components["schemas"]["PrizeUpdateRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["PrizeView"];
+                        "application/json": components["schemas"]["PrizeView"];
+                        "text/json": components["schemas"]["PrizeView"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/hr/coupons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["HrCouponView"][];
+                        "application/json": components["schemas"]["HrCouponView"][];
+                        "text/json": components["schemas"]["HrCouponView"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/hr/coupons/{id}/redeem": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["HrCouponView"];
+                        "application/json": components["schemas"]["HrCouponView"];
+                        "text/json": components["schemas"]["HrCouponView"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/new-hires/{id}/progress": {
         parameters: {
             query?: never;
@@ -1885,6 +2107,14 @@ export interface components {
             name: string;
             contact: string;
         };
+        CouponView: {
+            prizeName: string;
+            code: string;
+            /** Format: date */
+            issuedOn: string;
+            /** Format: date */
+            redeemedOn: null | string;
+        };
         Day1Items: {
             notebook: string;
             email: string;
@@ -2069,6 +2299,19 @@ export interface components {
             helpTopicTitle: null | string;
             privateNote: null | string;
         };
+        HrCouponView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            newHireId: string;
+            newHireName: string;
+            prizeName: string;
+            code: string;
+            /** Format: date */
+            issuedOn: string;
+            /** Format: date */
+            redeemedOn: null | string;
+        };
         HrMissionNotes: {
             name: string;
             hello: null | components["schemas"]["HelloNote"];
@@ -2215,6 +2458,8 @@ export interface components {
             /** Format: int32 */
             ticketsLeft: number;
             missions: components["schemas"]["MissionView"][];
+            segments: components["schemas"]["WheelSegmentView"][];
+            coupons: components["schemas"]["CouponView"][];
         };
         MissionSubmitResponse: {
             mission: components["schemas"]["MissionView"];
@@ -2352,6 +2597,35 @@ export interface components {
             startBy: string;
             isLate: boolean;
         };
+        PrizeCreateRequest: {
+            name: null | string;
+            /** Format: double */
+            unitCost: null | number;
+            /** Format: double */
+            stock: null | number;
+        };
+        PrizeUpdateRequest: {
+            name: null | string;
+            /** Format: double */
+            unitCost: null | number;
+            /** Format: double */
+            stock: null | number;
+            isActive: null | boolean;
+            /** Format: int32 */
+            expectedStock: null | number;
+        };
+        PrizeView: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: int32 */
+            unitCost: number;
+            /** Format: int32 */
+            stock: number;
+            isActive: boolean;
+            /** Format: int32 */
+            givenCount: number;
+        };
         ProgressResponse: {
             /** Format: uuid */
             newHireId: string;
@@ -2431,6 +2705,15 @@ export interface components {
         };
         /** @enum {unknown} */
         SlotState: "ready" | "at_risk" | "blocked";
+        SpinResponse: {
+            prizeName: string;
+            couponCode: string;
+            /** Format: double */
+            stopAngle: number;
+            segments: components["schemas"]["WheelSegmentView"][];
+            /** Format: int32 */
+            ticketsLeft: number;
+        };
         StartDateRequest: {
             /** Format: date */
             startDate: string;
@@ -2485,6 +2768,19 @@ export interface components {
             code: string;
             name: string;
             isDocument: boolean;
+        };
+        WheelSegmentView: {
+            /** Format: uuid */
+            prizeId: string;
+            /** Format: int32 */
+            no: number;
+            name: string;
+            /** Format: int32 */
+            stock: number;
+            /** Format: double */
+            startAngle: number;
+            /** Format: double */
+            endAngle: number;
         };
         WorkaroundRequest: {
             requested: boolean;

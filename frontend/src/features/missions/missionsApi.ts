@@ -56,3 +56,15 @@ export const whoSees: Record<string, string> = {
 };
 
 export const ASK_NOTE = "หัวหน้าจะเห็นคำถามนี้ก่อนคุยกัน และตอบตอนคุย";
+
+export type Segment = components["schemas"]["WheelSegmentView"];
+export type Coupon = components["schemas"]["CouponView"];
+export type SpinResult = components["schemas"]["SpinResponse"];
+
+/**
+ * หมุนวงล้อ ไม่โหลดข้อมูลใหม่ตอนได้ผล ต้องรอวงล้อหยุดก่อน (หน้าเรียก invalidate เอง)
+ * ไม่งั้นช่องจะเปลี่ยนกลางทางแล้วหยุดไม่ตรงของที่ได้ (SPEC ข้อ 8.8)
+ */
+export function useSpin() {
+  return useMutation({ mutationFn: () => api<SpinResult>("/me/spin", "POST") });
+}

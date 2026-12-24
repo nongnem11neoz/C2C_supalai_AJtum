@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
-import { Alert, Box, Button, ButtonBase, Collapse, Paper, Typography } from "@mui/material";
+import { useRef, useState } from "react";
+import { Alert, Box, Button, ButtonBase, Collapse, Paper, Typography, useMediaQuery } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { thaiDate } from "@/lib/date";
 import { ErrorState } from "@/components/ErrorState";
@@ -9,15 +9,18 @@ import { brand } from "@/theme/theme";
 import { ASK_NOTE, useMissions, whoSees, type Mission } from "./missionsApi";
 import { MissionForm } from "./MissionForms";
 import { AskAnswer, Day1Answer, HelloAnswer, MeetAnswer } from "./MissionAnswers";
+import { WheelSection } from "./WheelSection";
 
 /**
- * หน้า /me/missions ส่วนภารกิจและตั๋ว (วงล้อทำใน Phase 9) ภารกิจที่ทำได้ตอนนี้อยู่บนสุด กางฟอร์มแค่อันแรก
- * อันอื่นกดเปิดได้ ฟอร์มที่พับไว้ยังอยู่ในหน้า ข้อความที่พิมพ์ค้างจึงไม่หาย (decisions Phase 8 ข้อ 1)
+ * หน้า /me/missions ลำดับ: ตั๋ว, ภารกิจที่ทำได้ตอนนี้ (ต้องทำก่อนถึงมีตั๋ว), วงล้อและคูปอง, ที่ยังไม่เปิด, ที่ส่งแล้ว
+ * (decisions Phase 9 ข้อ 1) ภารกิจกางฟอร์มแค่อันแรก อันอื่นกดเปิดได้ ฟอร์มที่พับไว้ยังอยู่ในหน้า ข้อความที่พิมพ์ค้างจึงไม่หาย
  */
 export function MissionsPage() {
   const q = useMissions();
   const [picked, setPicked] = useState<string | null>(null);
   const [sent, setSent] = useState<string | null>(null);
+  const spinRef = useRef<HTMLButtonElement>(null);
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)", { noSsr: true });
 
   if (q.isPending) return <LoadingState />;
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
@@ -27,13 +30,24 @@ export function MissionsPage() {
   const done = d.missions.filter((m) => m.state === "done");
   // อันที่กดเปิดไว้ส่งไปแล้ว ให้กางอันแรกที่ยังทำได้แทน
   const expanded = open.some((m) => m.code === picked) ? picked : open[0]?.code;
+  const nextHint = open.length > 0
+    ? `ทำได้ตอนนี้: ${open.map((m) => m.title).join(", ")}`
+    : locked[0] ? `ภารกิจถัดไป: ${locked[0].title} เปิด ${locked[0].opensOn ? thaiDate(locked[0].opensOn) : ""}` : null;
+
+  const goToWheel = () => {
+    document.getElementById("wheel")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    spinRef.current?.focus({ preventScroll: true });
+  };
 
   return (
     <Box sx={{ maxWidth: 760 }}>
       <Typography component="h1" variant="h5" sx={{ fontWeight: 600, mb: 2 }}>ภารกิจ</Typography>
       <Paper variant="outlined" sx={{ p: 2, mb: 2 }}>
-        <Typography sx={{ fontSize: 17, fontWeight: 600 }}>ตั๋วที่มี {d.ticketsLeft} ใบ</Typography>
-        <Typography>ส่งภารกิจครั้งแรกได้ตั๋ว 1 ใบ ได้ตั๋วเพราะส่ง ไม่เกี่ยวกับว่าตอบอะไร</Typography>
+        <Box sx={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 1 }}>
+          <Typography sx={{ fontSize: 17, fontWeight: 600 }}>ตั๋วที่มี {d.ticketsLeft} ใบ</Typography>
+          {d.ticketsLeft > 0 && d.segments.length > 0 && <Button variant="outlined" size="small" onClick={goToWheel}>ไปหมุนวงล้อ</Button>}
+        </Box>
+        <Typography>ส่งภารกิจครั้งแรกได้ตั๋ว 1 ใบ ได้ตั๋วเพราะส่ง ไม่เกี่ยวกับว่าตอบอะไร ใช้ตั๋ว 1 ใบหมุนวงล้อได้ 1 ครั้ง</Typography>
         <Typography color="text.secondary" sx={{ fontSize: 13 }}>เรื่องในหน้านี้ไม่ใช้ประเมินทดลองงาน</Typography>
       </Paper>
       <Box aria-live="polite">
@@ -50,6 +64,7 @@ export function MissionsPage() {
           ))}
         </Section>
       )}
+      <WheelSection data={d} nextHint={nextHint} ref={spinRef} />
       {locked.length > 0 && (
         <Section title="ยังไม่เปิด">
           <Paper variant="outlined" component="ul" sx={{ listStyle: "none", m: 0, px: 2, py: 0.5 }}>

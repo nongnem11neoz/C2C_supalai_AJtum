@@ -20,7 +20,7 @@ namespace Backend.Services.Missions;
 /// </summary>
 public sealed class MissionService(
     AppDbContext db, NewHireAccess access, CurrentUser current, IClock clock, WorkdayCalendar cal,
-    IAlertEvaluator alerts, IOptions<JsonOptions> json)
+    IAlertEvaluator alerts, IOptions<JsonOptions> json, PrizeService prizes)
 {
     // Payload เก็บแบบ camelCase (meet_three ต้องเป็น people[{name, topic}] ให้ KnownPeopleReader อ่านได้)
     private static readonly JsonSerializerOptions PayloadJson = JsonSerializerOptions.Web;
@@ -30,7 +30,8 @@ public sealed class MissionService(
         var n = await access.MineAsync(q => q.AsNoTracking());
         var submissions = await SubmissionsAsync(n.Id);
         return new MissionsResponse(await TicketsLeftAsync(n.Id),
-            MissionCatalog.All.Select(m => View(m.Code, m.Title, n.StartDate, submissions.GetValueOrDefault(m.Code))).ToList());
+            MissionCatalog.All.Select(m => View(m.Code, m.Title, n.StartDate, submissions.GetValueOrDefault(m.Code))).ToList(),
+            await prizes.SegmentsAsync(), await prizes.MyCouponsAsync(n.Id));
     }
 
     /// <summary>
