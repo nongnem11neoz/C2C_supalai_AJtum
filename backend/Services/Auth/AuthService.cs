@@ -22,9 +22,16 @@ public sealed class AuthService(AppDbContext db, CurrentUser current, IClock clo
     {
         // บทบาท employee (คนที่เป็น Buddy ได้) ล็อกอินไม่ได้ในรอบนี้
         var users = await db.Users.AsNoTracking().Where(u => u.Role != UserRole.Employee).OrderBy(u => u.Id).ToListAsync();
+        // พนักงานใหม่ที่กรอกชื่อเล่นในภารกิจแนะนำตัว ใช้ชื่อเล่นแทนชื่อจริง (SPEC ข้อ 8.8)
+        var nicknames = await db.NewHires.AsNoTracking().Where(n => n.Nickname != null)
+            .ToDictionaryAsync(n => n.UserId, n => n.Nickname!);
         return LoginRoles
             .Select(r => new MockUserGroup(r.Role, r.Label,
-                users.Where(u => u.Role == r.Role).Select(u => new MockUser(u.Id, u.Name, UserLabels.Of(u), u.Position)).ToList()))
+                users.Where(u => u.Role == r.Role).Select(u =>
+                {
+                    var name = nicknames.GetValueOrDefault(u.Id);
+                    return new MockUser(u.Id, name ?? u.Name, UserLabels.Of(u, name), u.Position);
+                }).ToList()))
             .ToList();
     }
 

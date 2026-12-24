@@ -781,6 +781,127 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/me/missions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["MissionsResponse"];
+                        "application/json": components["schemas"]["MissionsResponse"];
+                        "text/json": components["schemas"]["MissionsResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/me/missions/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    code: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["JsonElement"];
+                    "text/json": components["schemas"]["JsonElement"];
+                    "application/*+json": components["schemas"]["JsonElement"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["MissionSubmitResponse"];
+                        "application/json": components["schemas"]["MissionSubmitResponse"];
+                        "text/json": components["schemas"]["MissionSubmitResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/new-hires/{id}/mission-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["HrMissionNotes"];
+                        "application/json": components["schemas"]["HrMissionNotes"];
+                        "text/json": components["schemas"]["HrMissionNotes"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/hr/inbox": {
         parameters: {
             query?: never;
@@ -1723,6 +1844,11 @@ export interface components {
         };
         /** @enum {unknown} */
         AlertType: "feedback_overdue" | "no_buddy" | "no_one_to_ask";
+        AskNote: {
+            questions: string[];
+            /** Format: date */
+            submittedOn: string;
+        };
         AskView: {
             /** Format: uuid */
             id: string;
@@ -1758,6 +1884,20 @@ export interface components {
             id: string;
             name: string;
             contact: string;
+        };
+        Day1Items: {
+            notebook: string;
+            email: string;
+            card: string;
+            desk: string;
+        };
+        Day1Note: {
+            items: components["schemas"]["Day1Items"];
+            /** Format: int32 */
+            feeling: number;
+            note: null | string;
+            /** Format: date */
+            submittedOn: string;
         };
         DayOneBrief: {
             /** Format: int32 */
@@ -1899,6 +2039,12 @@ export interface components {
             isFirstTask: boolean;
             done: boolean;
         };
+        HelloNote: {
+            nickname: null | string;
+            intro: string;
+            /** Format: date */
+            submittedOn: string;
+        };
         HelpTopicView: {
             /** Format: uuid */
             id: string;
@@ -1923,6 +2069,14 @@ export interface components {
             helpTopicTitle: null | string;
             privateNote: null | string;
         };
+        HrMissionNotes: {
+            name: string;
+            hello: null | components["schemas"]["HelloNote"];
+            day1Report: null | components["schemas"]["Day1Note"];
+            askManager: null | components["schemas"]["AskNote"];
+            /** Format: int32 */
+            ticketCount: number;
+        };
         InboxItemResponse: {
             /** Format: uuid */
             id: string;
@@ -1946,6 +2100,7 @@ export interface components {
         };
         /** @enum {unknown} */
         ItemStatus: "todo" | "in_progress" | "done";
+        JsonElement: unknown;
         KnownPerson: {
             name: string;
             topic: string;
@@ -2003,6 +2158,11 @@ export interface components {
             /** Format: uuid */
             id: string;
         };
+        MeetNote: {
+            people: components["schemas"]["KnownPerson"][];
+            /** Format: date */
+            submittedOn: string;
+        };
         MeHomeResponse: {
             name: string;
             /** Format: date */
@@ -2050,6 +2210,29 @@ export interface components {
             heldOn: null | string;
             summary: null | string;
             missing: null | string;
+        };
+        MissionsResponse: {
+            /** Format: int32 */
+            ticketsLeft: number;
+            missions: components["schemas"]["MissionView"][];
+        };
+        MissionSubmitResponse: {
+            mission: components["schemas"]["MissionView"];
+            /** Format: int32 */
+            ticketsLeft: number;
+        };
+        MissionView: {
+            code: string;
+            title: string;
+            state: string;
+            /** Format: date */
+            opensOn: null | string;
+            /** Format: date */
+            submittedOn: null | string;
+            hello: null | components["schemas"]["HelloNote"];
+            day1Report: null | components["schemas"]["Day1Note"];
+            askManager: null | components["schemas"]["AskNote"];
+            meetThree: null | components["schemas"]["MeetNote"];
         };
         MockLoginRequest: {
             /** Format: uuid */

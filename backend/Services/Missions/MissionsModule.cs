@@ -5,6 +5,7 @@ public static class MissionsModule
 {
     public static IServiceCollection AddMissions(this IServiceCollection services)
     {
+        services.AddScoped<MissionService>();
         return services;
     }
 }

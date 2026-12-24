@@ -1,9 +1,9 @@
 # สถานะล่าสุด
 
-อัปเดต: 24 ธ.ค. 2569 19:51 น. | branch: `criminas/onboarding` | commit ล่าสุด: Phase 7 (ยังไม่ push) ก่อนหน้า `e198c05` Phase 6 (push แล้วที่ `origin/criminas/onboarding` ยังไม่รวมเข้า `main`)
+อัปเดต: 24 ธ.ค. 2569 20:26 น. | branch: `criminas/onboarding` | commit ล่าสุด: Phase 8 (ยังไม่ push) ก่อนหน้า `579fab5` Phase 7 (push แล้วที่ `origin/criminas/onboarding` ยังไม่รวมเข้า `main`)
 
 ## ตอนนี้
-Phase 7 commit แล้ว ยังไม่ push รอผู้ใช้สั่งเริ่ม Phase 8
+Phase 8 commit แล้ว ยังไม่ push รอผู้ใช้สั่งเริ่ม Phase 9
 
 ## เสร็จแล้ว
 - Phase 0: คำตอบอยู่ใน `docs/decisions.md`
@@ -13,17 +13,19 @@ Phase 7 commit แล้ว ยังไม่ push รอผู้ใช้ส�
 - Phase 4 (`5efaaa3` push แล้ว): API F4 9 เส้นทาง + `MILESTONE_NOT_DUE`, หน้าหัวหน้า ฟอร์มฟีดแบ็ก 1 นาที การ์ด "ตอนนี้คุณอยู่ตรงไหน" `/me/goals` และเส้นเวลา รายละเอียดใน `docs/phase-4.md`
 - Phase 5 (`41bb217` push แล้ว): API F5 4 เส้นทาง, หน้าต่างเลือก Buddy ใช้ได้ 3 ที่, การ์ด "คนของคุณ", `/me/people` ปุ่ม "ไม่มีคนให้ถาม" (HR เห็นข้อความคนเดียว) ช่องทางติดต่อข้อมูลตัวอย่างเป็นอีเมลสมมติ รายละเอียดใน `docs/phase-5.md`
 - Phase 6 (`e198c05` push แล้ว): แจ้งเตือน 3 ชนิด การ์ด กระดิ่ง หน้าต่างให้ HR ตอบ, กล่อง "ให้ HR ช่วย" ใน `/me/people`, กระดิ่งและแถบคำตอบใหม่ของพนักงานใหม่ (migration `AddAlertAnswerReadOn`) รายละเอียดใน `docs/phase-6.md`
-- Phase 7 (commit แล้ว ยังไม่ push): `GET`/`PUT /me/schedule` (+ `SCHEDULE_NOT_DUE`, `SCHEDULE_CLOSED`), หน้า `/me/schedule` สรุปเดือนแรก การ์ด "วันนี้" ใต้หัวข้อหน้าแรก รายละเอียดใน `docs/phase-7.md`
+- Phase 7 (`579fab5` push แล้ว): `GET`/`PUT /me/schedule` (+ `SCHEDULE_NOT_DUE`, `SCHEDULE_CLOSED`), หน้า `/me/schedule` สรุปเดือนแรก การ์ด "วันนี้" ใต้หัวข้อหน้าแรก รายละเอียดใน `docs/phase-7.md`
+- Phase 8 (commit แล้ว ยังไม่ push): ภารกิจ 4 อย่างและตั๋ว, การ์ดของ HR และหัวหน้า (หัวหน้าไม่เห็นรายงานวันแรกและตั๋ว), ชื่อเล่นใช้ทุกที่ รายละเอียดใน `docs/phase-8.md`
 
 ## เปลี่ยนล่าสุด
+- หน้า login ใช้ชื่อเล่นของพนักงานใหม่ (แก้ `AuthService.MockUsersAsync` ไฟล์คน A ใน Phase 8)
 - โค้ดอ่านภารกิจ `meet_three` อยู่ที่ `Services/People/KnownPeopleReader.cs` ใช้ร่วมกันทั้ง F3 และ F5
 - กฎของ F4 และ F5 อยู่ในโฟลเดอร์ Services ของฟีเจอร์ (ไม่ใช่ `Rules/` ของคน A) กันกดพร้อมกันด้วยการล็อกแถว (`FOR UPDATE`) หรือ unique index ช่องข้อความหลายบรรทัดใช้ความสูงคงที่ กัน error ของ MUI
 - คำตอบก่อนเริ่มแต่ละ Phase อยู่ใน `docs/decisions.md`
 - หน้า `/department` ซ่อนงานที่เสร็จแล้วของคนที่เริ่มงานไปแล้ว (ตัดสินใจเอง บอกไว้ใน `docs/phase-2.md`)
 
 ## ผลตรวจล่าสุด
-- 19:51 `npm run check` ผ่านครบ: ฐานข้อมูล Healthy, build API ผ่าน, เทสต์ 158/158, typecheck ผ่าน, build เว็บผ่าน
-- ผู้ใช้ลองกด Phase 7 แล้วใช้ได้
+- 20:26 `npm run check` ผ่านครบ: ฐานข้อมูล Healthy, build API ผ่าน, เทสต์ 168/168, typecheck ผ่าน, build เว็บผ่าน
+- ผู้ใช้ลองกด Phase 8 แล้วใช้ได้
 - ยังไม่ได้ลอง: `npm run setup` บนเครื่องที่เพิ่ง clone
 
 ## ปัญหาที่ยังไม่แก้
@@ -34,4 +36,4 @@ Phase 7 commit แล้ว ยังไม่ push รอผู้ใช้ส�
 - ย้าย CI ไปที่ราก: รอถามเพื่อน
 
 ## ทำต่อไป
-รอผู้ใช้สั่งเริ่ม Phase 8 (ห้าม push จนกว่าผู้ใช้สั่ง)
+รอผู้ใช้สั่งเริ่ม Phase 9 (ห้าม push จนกว่าผู้ใช้สั่ง)
