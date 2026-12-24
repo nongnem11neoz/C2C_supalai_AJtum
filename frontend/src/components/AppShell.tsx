@@ -48,7 +48,8 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
   return (
     <>
       <DemoBar />
-      <Header role={me.role} name={me.name} />
+      {/* ฝ่ายแสดงชื่อฝ่ายต่อท้ายชื่อ เช่น "ก้อง (ฝ่าย IT)" */}
+      <Header role={me.role} name={me.role === "department" ? me.label : me.name} />
       <Container component="main" maxWidth="lg" sx={{ py: 3, px: { xs: 2, sm: 3 } }}>
         {children}
       </Container>

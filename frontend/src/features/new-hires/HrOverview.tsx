@@ -160,8 +160,8 @@ function AcceptDialog({ inboxId, onClose }: { inboxId: string; onClose: () => vo
                 <Box component="ul" sx={{ m: 0, pl: 3 }}>
                   {g.tasks.map((t) => (
                     <li key={t.code}>
-                      {t.name} · ควรเริ่ม {thaiDate(t.startBy)}
-                      {t.isLate && <> <StateLabel state="blocked" label="เลยวันที่ควรเริ่ม" /></>}
+                      {t.name} · ต้องเริ่มภายใน {thaiDate(t.startBy)}
+                      {t.isLate && <> <StateLabel state="blocked" label="เลยกำหนดเริ่มแล้ว" /></>}
                     </li>
                   ))}
                 </Box>

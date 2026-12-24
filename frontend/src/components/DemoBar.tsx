@@ -134,7 +134,8 @@ function DemoTools({ me }: { me: Me }) {
 function SwitchUser({ currentId }: { currentId: string }) {
   const { data: groups } = useQuery({ queryKey: ["mock-users"], queryFn: () => api<MockUserGroup[]>("/auth/mock-users") });
   const login = useMockLogin();
-  const users = groups?.flatMap((g) => g.users.map((u) => ({ ...u, role: g.role, label: g.label }))) ?? [];
+  // ข้อความบอกฝ่ายหรือทีมมาจาก API (เช่น "ก้อง (ฝ่าย IT)") ไม่เขียนชื่อคนตายตัวในหน้าเว็บ
+  const users = groups?.flatMap((g) => g.users.map((u) => ({ ...u, role: g.role }))) ?? [];
 
   return (
     <TextField
@@ -157,7 +158,7 @@ function SwitchUser({ currentId }: { currentId: string }) {
     >
       {users.map((u) => (
         <MenuItem key={u.id} value={u.id}>
-          {u.name} ({u.label})
+          {u.label}
         </MenuItem>
       ))}
     </TextField>

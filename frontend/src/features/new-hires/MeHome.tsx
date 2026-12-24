@@ -1,5 +1,6 @@
 "use client";
-import { Box, Typography } from "@mui/material";
+import Link from "next/link";
+import { Alert, Box, Button, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api-client";
 import type { components } from "@/lib/api-types";
@@ -9,6 +10,7 @@ import { LoadingState } from "@/components/LoadingState";
 import { StageStepper } from "@/components/StageStepper";
 
 type MeHomeData = components["schemas"]["MeHomeResponse"];
+type DocumentView = components["schemas"]["DocumentView"];
 
 /** ส่วนบนของหน้า /me: แถบ 5 ขั้น และหัวข้อ ก่อนวันเริ่มงานบอกว่าอีกกี่วันและเตรียมของไปเท่าไรแล้ว */
 export function MeHome() {
@@ -30,6 +32,23 @@ export function MeHome() {
       ) : (
         <Typography variant="h5" component="h1" sx={{ mt: 3 }}>สวัสดี {h.name} วันนี้วันที่ {h.dayNo} ของ 119</Typography>
       )}
+      <RemindedDocuments />
     </Box>
+  );
+}
+
+/** เอกสารที่ HR เตือนแล้วแต่ยังไม่ได้ส่ง ให้เด่นขึ้นมาที่หน้าแรก (SPEC ข้อ 8.3) */
+function RemindedDocuments() {
+  const query = useQuery({ queryKey: ["me-documents"], queryFn: () => api<DocumentView[]>("/me/documents") });
+  const reminded = query.data?.filter((d) => d.remindedOn && !d.submittedOn) ?? [];
+  if (reminded.length === 0) return null;
+  return (
+    <Alert
+      severity="warning"
+      sx={{ mt: 2 }}
+      action={<Button component={Link} href="/me/documents" color="inherit" size="small">ไปหน้าเอกสาร</Button>}
+    >
+      HR เตือนให้ส่ง: {reminded.map((d) => d.name).join(", ")}
+    </Alert>
   );
 }

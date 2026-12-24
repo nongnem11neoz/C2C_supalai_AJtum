@@ -11,6 +11,16 @@ namespace Backend.Services.NewHires;
 public sealed class StartDateService(AppDbContext db, NewHireAccess access, IClock clock, WorkdayCalendar cal,
     NewHireFactory factory, IChecklistSync checklistSync, IAlertEvaluator alerts)
 {
+    /// <summary>
+    /// เลื่อนได้เฉพาะก่อนวันเริ่มงาน และวันใหม่ต้องเป็นวันทำการที่อยู่หลังวันนี้
+    /// ใช้ทั้งตอนเลื่อนจริงและตอนลองวันในหน้าซ้อมวันแรก จะได้ตรวจเหมือนกันเสมอ
+    /// </summary>
+    public static void EnsureValid(WorkdayCalendar cal, DateOnly today, DateOnly currentStart, DateOnly newStart)
+    {
+        if (today >= currentStart || newStart <= today || !cal.IsWorkday(newStart))
+            throw new AppException(StatusCodes.Status400BadRequest, "START_DATE_INVALID", "เลือกวันทำการที่อยู่หลังวันนี้");
+    }
+
     public async Task ChangeAsync(Guid id, DateOnly newStart)
     {
         var newHire = await access.GetAsync(id, q => q
@@ -22,9 +32,7 @@ public sealed class StartDateService(AppDbContext db, NewHireAccess access, IClo
             .Include(n => n.Periods).ThenInclude(p => p.Feedback));
         var today = clock.Today;
 
-        // เลื่อนได้เฉพาะก่อนวันเริ่มงาน และวันใหม่ต้องเป็นวันทำการที่อยู่หลังวันนี้
-        if (today >= newHire.StartDate || newStart <= today || !cal.IsWorkday(newStart))
-            throw new AppException(StatusCodes.Status400BadRequest, "START_DATE_INVALID", "เลือกวันทำการที่อยู่หลังวันนี้");
+        EnsureValid(cal, today, newHire.StartDate, newStart);
 
         db.CheckInPeriods.AddRange(factory.Reschedule(newHire, newStart));
         await db.SaveChangesAsync();

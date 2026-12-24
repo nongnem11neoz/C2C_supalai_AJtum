@@ -44,7 +44,7 @@ export function LoginPage() {
                   onClick={() => login.mutate({ userId: u.id, role: g.role })}
                   sx={{ justifyContent: "space-between", color: "text.primary", borderColor: "divider" }}
                 >
-                  <span>{u.name}</span>
+                  <span>{u.label}</span>
                   <Typography component="span" variant="body2" sx={{ color: "text.secondary" }}>
                     {u.position}
                   </Typography>

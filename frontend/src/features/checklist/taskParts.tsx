@@ -11,12 +11,12 @@ type Status = components["schemas"]["ItemStatus"];
 
 const statusText: Record<Status, string> = { todo: "ยังไม่เริ่ม", in_progress: "กำลังทำ", done: "เสร็จแล้ว" };
 
-/** สถานะของงานเป็นข้อความเสมอ งานที่เลยวันที่ควรเริ่มมีป้ายเพิ่ม */
+/** สถานะของงานเป็นข้อความเสมอ งานที่เลยกำหนดเริ่มมีป้ายเพิ่ม */
 export function TaskStatus({ task }: { task: Task }) {
   return (
     <Box sx={{ display: "flex", gap: 1, alignItems: "center", flexWrap: "wrap" }}>
       <StateLabel state={task.status === "done" ? "ready" : "at_risk"} label={statusText[task.status]} />
-      {task.isLate && <StateLabel state="blocked" label="เลยวันที่ควรเริ่ม" />}
+      {task.isLate && <StateLabel state="blocked" label="เลยกำหนดเริ่มแล้ว" />}
     </Box>
   );
 }
@@ -56,4 +56,4 @@ export function TaskButtons({ task, actions }: { task: Task; actions: ReturnType
   );
 }
 
-export const startByText = (task: Task) => `ควรเริ่ม ${thaiDate(task.startBy)}`;
+export const startByText = (task: Task) => `ต้องเริ่มภายใน ${thaiDate(task.startBy)}`;

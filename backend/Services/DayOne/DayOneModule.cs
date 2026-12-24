@@ -5,8 +5,9 @@ public static class DayOneModule
 {
     public static IServiceCollection AddDayOne(this IServiceCollection services)
     {
-        // Phase 3 เปลี่ยนเป็นตัวจริง
-        services.AddScoped<IDayOneSummary, NoDayOneSummary>();
+        services.AddScoped<DayOneService>();
+        services.AddScoped<DayOneActions>();
+        services.AddScoped<IDayOneSummary, DayOneSummary>();
         return services;
     }
 }

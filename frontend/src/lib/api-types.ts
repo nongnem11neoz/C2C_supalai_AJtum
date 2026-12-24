@@ -413,6 +413,129 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/new-hires/{id}/day-one": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    startDate?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["DayOneResponse"];
+                        "application/json": components["schemas"]["DayOneResponse"];
+                        "text/json": components["schemas"]["DayOneResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tasks/{id}/workaround": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["WorkaroundRequest"];
+                    "text/json": components["schemas"]["WorkaroundRequest"];
+                    "application/*+json": components["schemas"]["WorkaroundRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/new-hires/{id}/document-reminder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DocumentReminderRequest"];
+                    "text/json": components["schemas"]["DocumentReminderRequest"];
+                    "application/*+json": components["schemas"]["DocumentReminderRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/demo/advance": {
         parameters: {
             query?: never;
@@ -857,6 +980,17 @@ export interface components {
             /** Format: uuid */
             newHireId: string;
         };
+        ActiveWorkaround: {
+            /** Format: uuid */
+            taskId: string;
+            taskName: string;
+            workaroundName: string;
+            departmentName: string;
+            /** Format: date */
+            requestedOn: string;
+            /** Format: date */
+            doneOn: null | string;
+        };
         ContactRef: {
             /** Format: uuid */
             id: string;
@@ -869,6 +1003,68 @@ export interface components {
             /** Format: int32 */
             atRiskSlots: number;
             started: boolean;
+        };
+        DayOneCause: {
+            id: string;
+            /** Format: uuid */
+            taskId: string;
+            taskName: string;
+            /** Format: int32 */
+            affectedSlots: number;
+            workaroundName: null | string;
+            documentCode: null | string;
+            documentName: null | string;
+            /** Format: date */
+            remindedOn: null | string;
+            text: string;
+        };
+        DayOnePerson: {
+            code: string;
+            label: string;
+            ready: boolean;
+            waitingFor: null | string;
+        };
+        DayOneResponse: {
+            /** Format: date */
+            today: string;
+            /** Format: date */
+            startDate: string;
+            /** Format: date */
+            currentStartDate: string;
+            isTrial: boolean;
+            started: boolean;
+            /** Format: uuid */
+            newHireId: string;
+            newHireName: string;
+            /** Format: int32 */
+            workdaysLeft: number;
+            /** Format: int32 */
+            blockedSlots: number;
+            /** Format: int32 */
+            atRiskSlots: number;
+            /** Format: int32 */
+            waitingMinutes: number;
+            /** Format: int32 */
+            pendingThings: number;
+            /** Format: int32 */
+            pendingPeople: number;
+            /** Format: date */
+            earliestClearDate: null | string;
+            slots: components["schemas"]["DayOneSlot"][];
+            causes: components["schemas"]["DayOneCause"][];
+            activeWorkarounds: components["schemas"]["ActiveWorkaround"][];
+            people: components["schemas"]["DayOnePerson"][];
+        };
+        DayOneSlot: {
+            /** Format: time */
+            startTime: string;
+            /** Format: int32 */
+            minutes: number;
+            title: string;
+            place: string;
+            state: components["schemas"]["SlotState"];
+            pending: string[];
+            causeIds: string[];
         };
         DemoAdvanceRequest: {
             /** Format: date */
@@ -885,6 +1081,9 @@ export interface components {
         DepartmentTask: {
             newHire: components["schemas"]["DepartmentNewHire"];
             task: components["schemas"]["TaskView"];
+        };
+        DocumentReminderRequest: {
+            code: string;
         };
         DocumentRequest: {
             submitted: boolean;
@@ -991,6 +1190,8 @@ export interface components {
             /** Format: date */
             today: string;
             demoEnabled: boolean;
+            label: string;
+            departmentName: null | string;
         };
         MockLoginRequest: {
             /** Format: uuid */
@@ -1000,6 +1201,7 @@ export interface components {
             /** Format: uuid */
             id: string;
             name: string;
+            label: string;
             position: string;
         };
         MockUserGroup: {
@@ -1067,6 +1269,8 @@ export interface components {
             startBy: string;
             isLate: boolean;
         };
+        /** @enum {unknown} */
+        SlotState: "ready" | "at_risk" | "blocked";
         StartDateRequest: {
             /** Format: date */
             startDate: string;
@@ -1111,6 +1315,9 @@ export interface components {
             code: string;
             name: string;
             isDocument: boolean;
+        };
+        WorkaroundRequest: {
+            requested: boolean;
         };
     };
     responses: never;

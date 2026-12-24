@@ -24,7 +24,7 @@ public sealed class AuthService(AppDbContext db, CurrentUser current, IClock clo
         var users = await db.Users.AsNoTracking().Where(u => u.Role != UserRole.Employee).OrderBy(u => u.Id).ToListAsync();
         return LoginRoles
             .Select(r => new MockUserGroup(r.Role, r.Label,
-                users.Where(u => u.Role == r.Role).Select(u => new MockUser(u.Id, u.Name, u.Position)).ToList()))
+                users.Where(u => u.Role == r.Role).Select(u => new MockUser(u.Id, u.Name, UserLabels.Of(u), u.Position)).ToList()))
             .ToList();
     }
 
@@ -63,6 +63,8 @@ public sealed class AuthService(AppDbContext db, CurrentUser current, IClock clo
             user.DepartmentCode,
             newHire?.Id,
             clock.Today,
-            config.GetValue<bool>("Demo:Enabled"));
+            config.GetValue<bool>("Demo:Enabled"),
+            UserLabels.Of(user, newHire?.DisplayName),
+            user.DepartmentCode is null ? null : Departments.FullNameOf(user.DepartmentCode));
     }
 }

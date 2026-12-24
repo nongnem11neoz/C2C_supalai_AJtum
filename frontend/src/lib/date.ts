@@ -7,5 +7,14 @@ const formatter = new Intl.DateTimeFormat("th-TH-u-ca-buddhist", {
   timeZone: "UTC",
 });
 
-/** "2027-01-18" เป็น "จันทร์ 18 ม.ค. 2570" ตามรูปแบบของเบราว์เซอร์ */
-export const thaiDate = (iso: string) => formatter.format(new Date(`${iso}T00:00:00Z`));
+/** วันที่รูปแบบ "2027-01-18" ที่เป็นวันจริง ช่องวันที่ของเบราว์เซอร์ส่งค่าระหว่างพิมพ์ปีมาได้ เช่น "0202-01-18" หรือปี 6 หลัก */
+export const isIsoDate = (value: string) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(new Date(`${value}T00:00:00Z`).getTime());
+
+/** "2027-01-18" เป็น "จันทร์ 18 ม.ค. 2570" ตามรูปแบบของเบราว์เซอร์ ค่าที่ไม่ใช่วันที่คืนข้อความเดิม หน้าจะได้ไม่พัง */
+export const thaiDate = (iso: string) => (isIsoDate(iso) ? formatter.format(new Date(`${iso}T00:00:00Z`)) : iso);
+
+const shortFormatter = new Intl.DateTimeFormat("th-TH-u-ca-buddhist", { day: "numeric", month: "short", timeZone: "UTC" });
+
+/** "2027-01-18" เป็น "18 ม.ค." ใช้ในปุ่มที่ที่แคบ */
+export const shortThaiDate = (iso: string) => (isIsoDate(iso) ? shortFormatter.format(new Date(`${iso}T00:00:00Z`)) : iso);

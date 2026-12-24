@@ -2,6 +2,7 @@
 import { Alert, Box, Button, Paper, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api-client";
+import { useMe } from "@/lib/session";
 import type { components } from "@/lib/api-types";
 import { thaiDate } from "@/lib/date";
 import { EmptyState } from "@/components/EmptyState";
@@ -12,14 +13,15 @@ import { startByText, TaskButtons, TaskStatus, useTaskActions, WaitingText } fro
 
 type DepartmentTask = components["schemas"]["DepartmentTask"];
 
-/** หน้า /department: งานของฝ่ายตัวเอง เรียงตามวันที่ควรเริ่ม */
+/** หน้า /department: งานของฝ่ายตัวเอง เรียงตามวันที่ต้องเริ่ม */
 export function DepartmentPage() {
   const query = useQuery({ queryKey: ["department-tasks"], queryFn: () => api<DepartmentTask[]>("/department/tasks") });
   const actions = useTaskActions();
+  const { data: me } = useMe();
 
   return (
     <Box component="section" sx={{ my: 2 }}>
-      <Typography variant="h5" component="h1" sx={{ mb: 2 }}>งานของฝ่าย</Typography>
+      <Typography variant="h5" component="h1" sx={{ mb: 2 }}>งานของ{me?.departmentName ?? "ฝ่าย"}</Typography>
       {actions.error && <Alert severity="error" sx={{ mb: 2 }}>{actions.error.message}</Alert>}
       {query.isPending ? <LoadingState /> : query.isError ? <ErrorState error={query.error} onRetry={() => query.refetch()} /> :
         query.data.length === 0 ? <EmptyState message="ยังไม่มีงานของฝ่าย" /> : (
