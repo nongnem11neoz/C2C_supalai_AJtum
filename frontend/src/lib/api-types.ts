@@ -972,6 +972,162 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/new-hires/{id}/buddy-candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["BuddyCandidate"][];
+                        "application/json": components["schemas"]["BuddyCandidate"][];
+                        "text/json": components["schemas"]["BuddyCandidate"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/new-hires/{id}/buddy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["BuddyRequest"];
+                    "text/json": components["schemas"]["BuddyRequest"];
+                    "application/*+json": components["schemas"]["BuddyRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/me/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["PeopleResponse"];
+                        "application/json": components["schemas"]["PeopleResponse"];
+                        "text/json": components["schemas"]["PeopleResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/me/no-one-to-ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["NoOneToAskRequest"];
+                    "text/json": components["schemas"]["NoOneToAskRequest"];
+                    "application/*+json": components["schemas"]["NoOneToAskRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/new-hires/{id}/progress": {
         parameters: {
             query?: never;
@@ -1370,6 +1526,30 @@ export interface components {
             /** Format: date */
             doneOn: null | string;
         };
+        AskView: {
+            /** Format: date */
+            sentOn: string;
+            note: null | string;
+            /** Format: date */
+            answeredOn: null | string;
+            answer: null | string;
+        };
+        BuddyCandidate: {
+            /** Format: uuid */
+            userId: string;
+            name: string;
+            position: string;
+            teamName: string;
+            contact: string;
+            /** Format: int32 */
+            activeCount: number;
+            isFull: boolean;
+            isCurrent: boolean;
+        };
+        BuddyRequest: {
+            /** Format: uuid */
+            userId: null | string;
+        };
         /** @enum {unknown} */
         Cadence: "weekly" | "biweekly";
         ContactRef: {
@@ -1518,6 +1698,16 @@ export interface components {
             isFirstTask: boolean;
             done: boolean;
         };
+        HelpTopicView: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            hint: string;
+            contactType: string;
+            contact: null | components["schemas"]["PersonContact"];
+            pending: null | components["schemas"]["AskView"];
+            lastAnswered: null | components["schemas"]["AskView"];
+        };
         InboxItemResponse: {
             /** Format: uuid */
             id: string;
@@ -1541,6 +1731,10 @@ export interface components {
         };
         /** @enum {unknown} */
         ItemStatus: "todo" | "in_progress" | "done";
+        KnownPerson: {
+            name: string;
+            topic: string;
+        };
         LatestFeedback: {
             /** Format: int32 */
             periodNo: number;
@@ -1708,6 +1902,17 @@ export interface components {
             /** Format: int32 */
             periodNo: null | number;
         };
+        NoOneToAskRequest: {
+            /** Format: uuid */
+            helpTopicId: null | string;
+            note: null | string;
+        };
+        PeopleResponse: {
+            manager: components["schemas"]["PersonContact"];
+            buddy: null | components["schemas"]["PersonContact"];
+            topics: components["schemas"]["HelpTopicView"][];
+            knownPeople: components["schemas"]["KnownPerson"][];
+        };
         PeriodView: {
             /** Format: uuid */
             id: string;
@@ -1724,6 +1929,13 @@ export interface components {
             goals: components["schemas"]["GoalView"][];
             update: null | components["schemas"]["UpdateView"];
             feedback: null | components["schemas"]["FeedbackView"];
+        };
+        PersonContact: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            label: string;
+            contact: string;
         };
         PersonRef: {
             /** Format: uuid */

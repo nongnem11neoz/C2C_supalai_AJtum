@@ -8,15 +8,15 @@ public static class SeedPeople
 {
     public static User[] Users() =>
     [
-        Staff(Prae, "แพร", "แพร สุขสม", UserRole.Hr, "hr", null, "เจ้าหน้าที่ฝ่ายบุคคล", "โทรภายใน 1201"),
-        Staff(Ake, "เอก", "เอก ทองดี", UserRole.Manager, null, "web", "หัวหน้าทีมพัฒนาเว็บ", "โทรภายใน 1810"),
-        Staff(Pui, "ปุ้ย", "ปุ้ย มีสุข", UserRole.Manager, null, "data", "หัวหน้าทีมข้อมูล", "โทรภายใน 1820"),
-        Staff(Kong, "ก้อง", "ก้อง ระบบดี", UserRole.Department, "it", null, "เจ้าหน้าที่ดูแลระบบ", "โทรภายใน 1500"),
-        Staff(Nok, "นก", "นก ใจเย็น", UserRole.Department, "admin", null, "เจ้าหน้าที่ธุรการ", "โทรภายใน 1102"),
-        Staff(Fon, "ฝน", "ฝน ละเอียด", UserRole.Department, "finance", null, "เจ้าหน้าที่การเงิน", "โทรภายใน 1305"),
-        Staff(Mint, "มิ้นท์", "มิ้นท์ ขยันดี", UserRole.Employee, null, "web", "Frontend Developer", "โทรภายใน 1811"),
-        Staff(Boss, "บอส", "บอส ตรวจดี", UserRole.Employee, null, "web", "QA Engineer", "โทรภายใน 1812"),
-        Staff(June, "จูน", "จูน รู้ข้อมูล", UserRole.Employee, null, "data", "Data Analyst", "โทรภายใน 1821"),
+        Staff(Prae, "แพร", "แพร สุขสม", UserRole.Hr, "hr", null, "เจ้าหน้าที่ฝ่ายบุคคล", "prae@example.com"),
+        Staff(Ake, "เอก", "เอก ทองดี", UserRole.Manager, null, "web", "หัวหน้าทีมพัฒนาเว็บ", "ake@example.com"),
+        Staff(Pui, "ปุ้ย", "ปุ้ย มีสุข", UserRole.Manager, null, "data", "หัวหน้าทีมข้อมูล", "pui@example.com"),
+        Staff(Kong, "ก้อง", "ก้อง ระบบดี", UserRole.Department, "it", null, "เจ้าหน้าที่ดูแลระบบ", "kong@example.com"),
+        Staff(Nok, "นก", "นก ใจเย็น", UserRole.Department, "admin", null, "เจ้าหน้าที่ธุรการ", "nok@example.com"),
+        Staff(Fon, "ฝน", "ฝน ละเอียด", UserRole.Department, "finance", null, "เจ้าหน้าที่การเงิน", "fon@example.com"),
+        Staff(Mint, "มิ้นท์", "มิ้นท์ ขยันดี", UserRole.Employee, null, "web", "Frontend Developer", "mint@example.com"),
+        Staff(Boss, "บอส", "บอส ตรวจดี", UserRole.Employee, null, "web", "QA Engineer", "boss@example.com"),
+        Staff(June, "จูน", "จูน รู้ข้อมูล", UserRole.Employee, null, "data", "Data Analyst", "june@example.com"),
         Staff(PalmUser, "ปาล์ม", "ปาล์ม ตั้งใจดี", UserRole.NewHire, null, "web", "Frontend Developer", "palm.t@example.com"),
         Staff(NatUser, "นัท", "ณัฐพล รักงาน", UserRole.NewHire, null, "web", "QA Tester", "nattaphon.r@example.com"),
     ];

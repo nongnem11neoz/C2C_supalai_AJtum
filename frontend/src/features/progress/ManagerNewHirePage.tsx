@@ -69,7 +69,8 @@ function PrepBox({ detail }: { detail: Detail }) {
           <Box sx={{ flex: 1, minWidth: 200 }}>
             <Typography sx={{ fontWeight: 500 }}>{t.name}</Typography>
             <Typography color="text.secondary" sx={{ fontSize: 13 }}>
-              {prepHints[t.code] ?? ""}{t.status !== "done" ? ` · ต้องเริ่มภายใน ${thaiDate(t.startBy)}` : ""}
+              {t.code === "buddy" && detail.buddy ? `Buddy ตอนนี้: ${detail.buddy.name}` : prepHints[t.code] ?? ""}
+              {t.status !== "done" ? ` · ต้องเริ่มภายใน ${thaiDate(t.startBy)}` : ""}
             </Typography>
           </Box>
           {t.code === "buddy" && <BuddyPickerButton newHireId={detail.id} />}

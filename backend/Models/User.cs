@@ -10,7 +10,7 @@ public class User
     public string? DepartmentCode { get; set; }
     public string? TeamCode { get; set; }
     public required string Position { get; set; }
-    /// <summary>ช่องทางติดต่อ เช่น "โทรภายใน 1201"</summary>
+    /// <summary>ช่องทางติดต่อ เช่น "prae@example.com" (ใช้อีเมล เพราะพนักงานใหม่ที่ยังไม่เข้างานโทรเบอร์ภายในไม่ได้)</summary>
     public required string Contact { get; set; }
 }
 

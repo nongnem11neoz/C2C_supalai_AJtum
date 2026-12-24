@@ -5,6 +5,8 @@ public static class PeopleModule
 {
     public static IServiceCollection AddPeople(this IServiceCollection services)
     {
+        services.AddScoped<BuddyService>();
+        services.AddScoped<PeopleService>();
         return services;
     }
 }
