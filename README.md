@@ -29,6 +29,40 @@ git --version
 
 ต้องมี Node.js 22.13+ และ .NET SDK 10.x. หาก `dotnet` ยังไม่รู้จักทั้งที่ติดตั้งแล้ว ให้ตรวจ PATH หรือเปิด Terminal ใหม่
 
+## เริ่มเร็ว (วิธีรันหลัก ตั้งแต่ Phase 1)
+
+ต้องมี Node.js 22.13+, .NET SDK 10 และ Docker Desktop (เปิดไว้) แล้วรันที่รากของ repo:
+
+```powershell
+npm.cmd run setup   # ครั้งแรกหลัง clone: ลงแพ็กเกจของราก เว็บ และ API
+npm.cmd run db      # เปิด PostgreSQL 17 ใน Docker
+npm.cmd run dev     # เปิด API (5001) และเว็บ (3000) พร้อมกัน
+```
+
+เปิด http://localhost:3000 แล้วเลือกผู้ใช้ (ล็อกอินจำลอง) API จะสร้างตารางและใส่ข้อมูลตัวอย่างให้เองถ้าฐานข้อมูลยังว่าง
+
+| คำสั่ง | ทำอะไร |
+| --- | --- |
+| `npm.cmd run check` | เปิดฐานข้อมูล, build API, รันเทสต์, typecheck และ build เว็บ ตามลำดับ หยุดทันทีเมื่อมีตัวไหนไม่ผ่าน |
+| `npm.cmd run gen:api` | สร้าง `frontend/src/lib/api-types.ts` ใหม่จาก API ที่กำลังเปิดอยู่ |
+
+เว็บเรียก API ผ่าน `/api` ของ Next (ตั้งปลายทางด้วย `API_URL` ดู `frontend/.env.example`) จึงไม่ต้องตั้ง `NEXT_PUBLIC_API_BASE_URL` แล้ว
+
+### ถ้าพอร์ต 5432 ในเครื่องไม่ว่าง
+
+เช่น มี PostgreSQL ของวิชาอื่นใช้อยู่ ห้ามปิดของเดิม ให้ใช้พอร์ตอื่น (ตัวอย่างใช้ 5433) ตั้ง 2 อย่าง
+
+1. สร้างไฟล์ `backend/.env` (git ไม่เก็บไฟล์นี้) ใส่บรรทัด `DB_PORT=5433` แล้ว `npm.cmd run db` จะเปิดฐานข้อมูลที่พอร์ตนั้น
+2. บอก API ให้ใช้พอร์ตเดียวกัน รันในโฟลเดอร์ `backend/`:
+
+```powershell
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=127.0.0.1;Port=5433;Database=appdb;Username=app;Password=app_local_only"
+```
+
+เทสต์ใช้ค่านี้เหมือนกัน แค่เปลี่ยนชื่อฐานข้อมูลเป็น `appdb_test` เอง ไม่ต้องตั้งเพิ่ม
+
+หัวข้อ 3–6 ด้านล่างเป็นวิธีรันแยกทีละส่วนแบบเดิม ยังใช้ได้
+
 ## 2. เปิดโปรเจกต์
 
 แตก ZIP หรือ Clone Repository ที่ทีมแชร์ให้ แล้วเปิดโฟลเดอร์โปรเจกต์ใน VS Code. ถ้าเป็นชุด ZIP รวม ให้เปิดโฟลเดอร์ที่มีทั้ง `frontend/` และ `backend/`:
@@ -72,19 +106,17 @@ npm.cmd run dev
 
 `npm.cmd install` จะติดตั้ง Next.js, React, TypeScript, MUI และ Dependencies อื่นตาม `package.json`. ถ้ามี `package-lock.json` ที่ทีม Commit ไว้แล้ว สามารถใช้ `npm.cmd ci` แทนได้
 
-`.env.local` มีค่า URL Backend ตัวอย่าง:
+`.env.local` มีค่าปลายทางของ API ที่ Next ส่งต่อ `/api/*` ไปให้:
 
 ```dotenv
-NEXT_PUBLIC_API_BASE_URL=http://localhost:5001
+API_URL=http://localhost:5001
 ```
-
-ค่าดังกล่าวเตรียมไว้สำหรับใช้เมื่อเพิ่ม API Client ภายหลัง หน้า Frontend เริ่มต้นยังไม่ได้เรียก API เอง
 
 เปิดเว็บไซต์: http://localhost:3000
 
 ## 5. ตั้งค่า PostgreSQL (เมื่อเริ่มทำฟีเจอร์ที่ใช้ฐานข้อมูล)
 
-**ยังไม่ต้องติดตั้ง PostgreSQL หากเพียงต้องการทดลองรัน Frontend และ Backend Health Endpoint**
+ตั้งแต่ Phase 1 ระบบต้องใช้ฐานข้อมูลแล้ว วิธีที่ง่ายที่สุดคือ `npm.cmd run db` ที่รากของ repo (ดู "เริ่มเร็ว")
 
 หากเริ่มพัฒนาฟีเจอร์ที่ใช้ฐานข้อมูล ให้เลือกใช้ [PostgreSQL](https://www.postgresql.org/download/) ที่ติดตั้งเอง หรือ [Docker Desktop](https://www.docker.com/products/docker-desktop/) เพื่อใช้ `compose.yml` ที่เตรียมไว้
 
@@ -96,7 +128,7 @@ docker compose ps
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=appdb;Username=app;Password=app_local_only"
 ```
 
-ตั้งค่าตามฐานข้อมูลจริงหากไม่ได้ใช้ Docker. รหัสผ่านข้างต้นเป็นค่า Local Development เท่านั้น. ยังไม่ต้องสร้าง EF Core Migration จนกว่าทีมจะเพิ่ม Entity และ Database Schema จริง
+ตั้งค่าตามฐานข้อมูลจริงหากไม่ได้ใช้ Docker. รหัสผ่านข้างต้นเป็นค่า Local Development เท่านั้น. Migration อยู่ที่ `backend/Data/Migrations/` แล้ว โหมด Development จะสร้างตารางให้เองตอนเปิด API
 
 ## 6. URL และการหยุดโปรแกรม
 

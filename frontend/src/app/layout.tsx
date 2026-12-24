@@ -1,20 +1,17 @@
-import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
-import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
-import { Providers } from '@/components/providers';
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import "@fontsource/prompt/400.css";
+import "@fontsource/prompt/500.css";
+import "@fontsource/prompt/600.css";
+import { Providers } from "@/components/providers";
 
-export const metadata: Metadata = {
-  title: 'Frontend',
-  icons: { icon: 'data:,' },
-};
+export const metadata: Metadata = { title: "C2C Onboarding", icons: { icon: "data:," } };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="th">
       <body>
-        <AppRouterCacheProvider>
-          <Providers>{children}</Providers>
-        </AppRouterCacheProvider>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

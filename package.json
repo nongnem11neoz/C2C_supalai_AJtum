@@ -1,0 +1,17 @@
+{
+  "name": "c2c-onboarding",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "setup": "npm install && npm --prefix frontend install && dotnet restore backend && dotnet restore tests/Backend.Tests && cd backend && dotnet tool restore",
+    "db": "docker compose -f backend/compose.yml up -d --wait",
+    "dev": "concurrently -n api,web -c yellow,cyan \"dotnet run --project backend\" \"npm --prefix frontend run dev\"",
+    "gen:api": "npm --prefix frontend run gen:api",
+    "check": "npm run db && dotnet build backend && dotnet test tests/Backend.Tests && npm --prefix frontend run typecheck && npm --prefix frontend run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}
