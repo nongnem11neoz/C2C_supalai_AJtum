@@ -96,15 +96,12 @@ function DemoTools({ me }: { me: Me }) {
       >
         ไปวันที่เลือก
       </Button>
-      <Button
-        variant="outlined"
-        size="small"
-        sx={barButton}
-        disabled={busy || !finishTarget}
-        onClick={() => finishTarget && finish.mutate(finishTarget)}
-      >
-        เตรียมของให้เสร็จทั้งหมด{finishTarget ? "" : " (เปิดหน้าพนักงานใหม่ก่อน)"}
-      </Button>
+      {/* ขึ้นเฉพาะหน้าที่กดได้ (หน้าของพนักงานใหม่คนหนึ่ง หรือพนักงานใหม่ล็อกอินอยู่) decisions Phase 10 ข้อ 10 */}
+      {finishTarget && (
+        <Button variant="outlined" size="small" sx={barButton} disabled={busy} onClick={() => finish.mutate(finishTarget)}>
+          เตรียมของให้เสร็จทั้งหมด
+        </Button>
+      )}
       <Button variant="outlined" size="small" sx={barButton} disabled={busy} onClick={() => setConfirmReset(true)}>
         เริ่มเดโมใหม่
       </Button>

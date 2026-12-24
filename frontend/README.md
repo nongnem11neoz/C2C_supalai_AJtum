@@ -1,25 +1,13 @@
 # frontend
 
-Next.js 16 (App Router), React 19, TypeScript, MUI 7. ไม่มี feature ตัวอย่างหรือ logic เฉพาะระบบ
+เว็บของ C2C Onboarding (Next.js 16, React 19, TypeScript, MUI 7)
 
-```powershell
-npm.cmd install
-npm.cmd run dev
-```
+วิธีรันอยู่ใน [README หลัก](../README.md) ที่รากของ repo หน้าจอและข้อความทั้งหมดอยู่ใน [`SPEC.md`](../SPEC.md) ข้อ 10–11
 
-http://localhost:3000 แสดงเฉพาะชื่อโปรเจกต์เพื่อยืนยันว่า frontend ทำงาน
+- `src/app/` เส้นทางของแต่ละหน้า
+- `src/features/` หน้าจอและการเรียก API แยกตามฟีเจอร์
+- `src/components/` ส่วนที่ใช้ร่วมกัน (โครงหน้า แถบเดโม ป้ายสถานะ)
+- `src/lib/` ตัวเรียก API, ชนิดข้อมูลที่สร้างจาก API (`npm.cmd run gen:api`) และวันที่ภาษาไทย
+- `src/theme/` สีและธีม
 
-- `src/app/` — routes, layout, page
-- `src/components/` — MUI ThemeProvider และส่วน UI ร่วม
-- `src/features/` — ว่างสำหรับ feature ใหม่
-- `src/lib/` — ว่างสำหรับ utilities และ API client
-- `public/` — static assets
-
-เมื่อเริ่มเชื่อม Backend ให้ copy `.env.example` เป็น `.env.local` และตั้ง `NEXT_PUBLIC_API_BASE_URL`. ยังไม่มีการเรียก API ในหน้าเว็บ. ห้ามใส่ secret ใน `NEXT_PUBLIC_*`
-
-```powershell
-npm.cmd run typecheck
-npm.cmd run build
-```
-
-Commit `package-lock.json` หลัง `npm install` สำเร็จ และเปลี่ยน CI เป็น `npm ci`. เอกสาร: https://nextjs.org/docs/app/getting-started/installation และ https://mui.com/material-ui/integrations/nextjs/
+เว็บเรียก API ผ่าน `/api` ของ Next ปลายทางตั้งด้วย `API_URL` (ดู `.env.example`) ห้ามใส่ secret ใน `NEXT_PUBLIC_*`

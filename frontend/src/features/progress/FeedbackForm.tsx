@@ -43,11 +43,13 @@ export function FeedbackForm({ progress }: { progress: Progress }) {
         <>
           {choices.length > 1 && (
             <TextField
-              select size="small" label="รอบที่ให้ฟีดแบ็ก" value={period.no} sx={{ mt: 1.5, minWidth: 280 }}
+              // ไม่กว้างเกินจอ ชื่อรอบยาวตัดด้วย ... ในช่อง และขึ้นบรรทัดใหม่ในรายการ (decisions Phase 10 ข้อ 3)
+              select size="small" label="รอบที่ให้ฟีดแบ็ก" value={period.no} sx={{ mt: 1.5, minWidth: 280, maxWidth: "100%" }}
               onChange={(e) => setChosenNo(Number(e.target.value))}
+              slotProps={{ select: { MenuProps: { slotProps: { paper: { sx: { maxWidth: "calc(100vw - 32px)" } } } } } }}
             >
               {choices.map((p) => (
-                <MenuItem key={p.id} value={p.no}>
+                <MenuItem key={p.id} value={p.no} sx={{ whiteSpace: "normal" }}>
                   รอบ {p.no} ({periodRange(p)}){p.isOverdue ? " เลยกำหนด" : ""}{p.feedback ? " ให้แล้ว ยังไม่อ่าน" : ""}
                 </MenuItem>
               ))}

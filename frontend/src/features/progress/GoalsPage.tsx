@@ -54,9 +54,14 @@ function UpdateSection({ progress: p }: { progress: Progress }) {
         </Typography>
       ) : (
         <>
+          {/* ไม่กว้างเกินจอ ชื่อรอบยาวตัดด้วย ... ในช่อง และขึ้นบรรทัดใหม่ในรายการ (decisions Phase 10 ข้อ 3) */}
           {open.length > 1 && (
-            <TextField select size="small" label="รอบ" value={period.no} sx={{ mt: 1.5, minWidth: 260 }} onChange={(e) => setChosenNo(Number(e.target.value))}>
-              {open.map((x) => <MenuItem key={x.id} value={x.no}>รอบ {x.no} ({periodRange(x)})</MenuItem>)}
+            <TextField
+              select size="small" label="รอบ" value={period.no} sx={{ mt: 1.5, minWidth: 260, maxWidth: "100%" }}
+              onChange={(e) => setChosenNo(Number(e.target.value))}
+              slotProps={{ select: { MenuProps: { slotProps: { paper: { sx: { maxWidth: "calc(100vw - 32px)" } } } } } }}
+            >
+              {open.map((x) => <MenuItem key={x.id} value={x.no} sx={{ whiteSpace: "normal" }}>รอบ {x.no} ({periodRange(x)})</MenuItem>)}
             </TextField>
           )}
           <UpdateForm key={period.id} period={period} />

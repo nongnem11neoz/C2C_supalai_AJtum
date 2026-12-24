@@ -4,7 +4,7 @@ import { Alert, Box, Button, Paper, TextField, Typography } from "@mui/material"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api-client";
 import type { components } from "@/lib/api-types";
-import { thaiDate } from "@/lib/date";
+import { probationDay, thaiDate } from "@/lib/date";
 import { useMe } from "@/lib/session";
 import { ErrorState } from "@/components/ErrorState";
 import { LoadingState } from "@/components/LoadingState";
@@ -26,7 +26,7 @@ export function NewHireHeader({ newHireId }: { newHireId: string }) {
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" }, gap: 1, mt: 2 }}>
         <Typography>หัวหน้า: {n.manager.name}</Typography>
         <Typography>
-          เริ่มงาน: {thaiDate(n.startDate)} {n.dayNo >= 1 ? `(วันที่ ${n.dayNo} ของ 119)` : ""}
+          เริ่มงาน: {thaiDate(n.startDate)} {n.dayNo >= 1 ? `(${probationDay(n.dayNo)})` : ""}
         </Typography>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
           <Typography>Buddy: {n.buddy?.name ?? "ยังไม่มี"}</Typography>

@@ -8,7 +8,7 @@ import {
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api-client";
 import type { components } from "@/lib/api-types";
-import { thaiDate } from "@/lib/date";
+import { probationDay, thaiDate } from "@/lib/date";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { LoadingState } from "@/components/LoadingState";
@@ -56,7 +56,7 @@ function NewHireTable() {
                       <Typography variant="body2" color="text.secondary">{n.fullName}</Typography>
                     </TableCell>
                     <TableCell>{n.position}</TableCell>
-                    <TableCell>{n.dayNo >= 1 ? `วันที่ ${n.dayNo} ของ 119` : thaiDate(n.startDate)}</TableCell>
+                    <TableCell>{n.dayNo >= 1 ? probationDay(n.dayNo) : thaiDate(n.startDate)}</TableCell>
                     <TableCell><DayOneCell row={n} /></TableCell>
                     <TableCell>{n.buddy?.name ?? "ยังไม่มี"}</TableCell>
                     <TableCell>
@@ -81,10 +81,11 @@ function NewHireTable() {
   );
 }
 
-/** ผลซ้อมวันแรกแบบสั้น เริ่มงานแล้วเว้นว่าง ยังไม่มีผลซ้อม (ทำใน Phase 3) ก็เว้นว่าง */
+/** ผลซ้อมวันแรกแบบสั้น เริ่มงานแล้วเขียนว่า "เริ่มงานแล้ว" (decisions Phase 10 ข้อ 7) */
 function DayOneCell({ row }: { row: NewHireRow }) {
   const brief = row.dayOne;
-  if (row.dayNo >= 1 || !brief || brief.started) return null;
+  if (row.dayNo >= 1 || brief?.started) return <Typography variant="body2" color="text.secondary">เริ่มงานแล้ว</Typography>;
+  if (!brief) return null;
   if (brief.blockedSlots > 0) return <StateLabel state="blocked" label={`จะติด ${brief.blockedSlots} ช่วง`} />;
   if (brief.atRiskSlots > 0) return <StateLabel state="at_risk" label="ยังมีงานค้าง แต่ทัน" />;
   return <StateLabel state="ready" />;

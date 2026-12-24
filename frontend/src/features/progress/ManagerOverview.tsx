@@ -4,7 +4,7 @@ import { Box, Button, Paper, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api-client";
 import type { components } from "@/lib/api-types";
-import { thaiDate } from "@/lib/date";
+import { probationDay, thaiDate } from "@/lib/date";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { LoadingState } from "@/components/LoadingState";
@@ -45,14 +45,16 @@ function NewHireCard({ row }: { row: NewHireRow }) {
           </Typography>
           {started ? (
             <>
-              <Typography>วันที่ {row.dayNo} ของ 119 · รอบ {row.currentPeriodNo} ครบกำหนด {thaiDate(row.currentPeriodDueOn)}</Typography>
+              <Typography>{probationDay(row.dayNo)} · รอบ {row.currentPeriodNo} ครบกำหนด {thaiDate(row.currentPeriodDueOn)}</Typography>
               <Typography color="text.secondary">
                 {row.name}เขียนว่าติดเรื่อง: {row.latestStuckWith ?? "ยังไม่มี"}
               </Typography>
               <FeedbackStatus row={row} />
             </>
           ) : (
-            <Typography>เริ่มงานอีก {1 - row.dayNo} วัน เตรียมแล้ว {row.preparedCount} จาก 3 อย่าง</Typography>
+            // ใส่วันที่กำกับ จำนวนวันเป็นวันปฏิทิน ส่วน HR นับวันทำการ (decisions Phase 10 ข้อ 5)
+            // เลข 3 คือของที่หัวหน้าต้องเตรียม (Buddy เป้าหมาย งานชิ้นแรก) แถวนี้ไม่มีจำนวนทั้งหมดจาก API จึงคงไว้ (ข้อ 6)
+            <Typography>เริ่มงาน {thaiDate(row.startDate)} (อีก {1 - row.dayNo} วัน) · เตรียมแล้ว {row.preparedCount} จาก 3 อย่าง</Typography>
           )}
         </Box>
         {started ? (

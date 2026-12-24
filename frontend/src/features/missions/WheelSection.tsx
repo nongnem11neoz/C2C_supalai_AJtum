@@ -56,14 +56,15 @@ export const WheelSection = forwardRef<HTMLButtonElement, { data: Missions; next
     setFrozen(null);
   };
 
-  const live = spinning ? "กำลังหมุนวงล้อ" : result && open ? `คุณได้ ${result.prizeName} รหัสคูปอง ${result.couponCode} ${HOW_TO}` : "";
+  const live = spinning ? "กำลังหมุนวงล้อ" : result && open ? `คุณได้ ${result.prizeName} รหัสรับของ ${result.couponCode} ${HOW_TO}` : "";
 
   return (
     <Box component="section" id="wheel" aria-labelledby="wheel-title" sx={{ mb: 3, scrollMarginTop: 16 }}>
       <Typography id="wheel-title" component="h2" variant="h6" sx={{ fontWeight: 600, mb: 1 }}>วงล้อของรางวัล</Typography>
       <Paper variant="outlined" sx={{ p: 2, position: "relative" }}>
         {segments.length === 0 ? (
-          <Typography>ของรางวัลหมดแล้ว ตั๋วของคุณยังอยู่ รอ HR เติมของ</Typography>
+          // บอกว่าตั๋วยังอยู่เฉพาะตอนมีตั๋วจริง (decisions Phase 10 ข้อ 2)
+          <Typography>{data.ticketsLeft > 0 ? "ของรางวัลหมดแล้ว ตั๋วของคุณยังอยู่ รอ HR เติมของ" : "ของรางวัลหมดแล้ว รอ HR เติมของ"}</Typography>
         ) : (
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" }}>
             <Box sx={{ flex: "1 1 220px", maxWidth: 280, mx: "auto" }}>
@@ -80,7 +81,8 @@ export const WheelSection = forwardRef<HTMLButtonElement, { data: Missions; next
             </Button>
           ) : data.ticketsLeft === 0 ? (
             <>
-              <Typography>ยังไม่มีตั๋ว ส่งภารกิจ 1 อย่างได้ตั๋ว 1 ใบ</Typography>
+              {/* เคยหมุนแล้ว (มีคูปอง) แปลว่าตั๋วถูกใช้หมด ไม่ใช่ยังไม่เคยมี */}
+              <Typography>{data.coupons.length > 0 ? "ตั๋วหมดแล้ว" : "ยังไม่มีตั๋ว"} ส่งภารกิจ 1 อย่างได้ตั๋ว 1 ใบ</Typography>
               {nextHint && <Typography color="text.secondary" sx={{ fontSize: 13 }}>{nextHint}</Typography>}
             </>
           ) : null}
@@ -96,7 +98,7 @@ export const WheelSection = forwardRef<HTMLButtonElement, { data: Missions; next
           <>
             <DialogTitle id="spin-result-title">คุณได้ {result.prizeName}</DialogTitle>
             <DialogContent>
-              <Typography color="text.secondary" sx={{ fontSize: 13 }}>รหัสคูปอง</Typography>
+              <Typography color="text.secondary" sx={{ fontSize: 13 }}>รหัสรับของ</Typography>
               <Typography sx={{ fontSize: 26, fontWeight: 600, letterSpacing: 2, fontFamily: "ui-monospace, Consolas, monospace", my: 0.5 }}>
                 {result.couponCode}
               </Typography>

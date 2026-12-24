@@ -16,6 +16,7 @@ import { BuddyPickerButton } from "@/features/people/BuddyPickerButton";
 type DayOne = components["schemas"]["DayOneResponse"];
 type Slot = components["schemas"]["DayOneSlot"];
 type Cause = components["schemas"]["DayOneCause"];
+type Detail = components["schemas"]["NewHireDetail"];
 
 const hhmm = (t: string) => t.slice(0, 5);
 
@@ -81,9 +82,7 @@ export function DayOnePage({ newHireId }: { newHireId: string }) {
   return (
     <Box component="section" sx={{ my: 3 }}>
       <Typography variant="h5" component="h1">
-        {d.blockedSlots > 0
-          ? `ถึงวันแรก ${d.newHireName}จะติด ${d.blockedSlots} จาก ${d.slots.length} ช่วง`
-          : `วันแรกของ${d.newHireName}ไปได้ครบทุกช่วง`}
+        {headline(d)}
       </Typography>
       <Typography color="text.secondary">
         จำลองจากสถานะตอนนี้ โดยถือว่างานที่ค้างเริ่มทำวันนี้ · เริ่มงาน {thaiDate(d.startDate)} · เหลือ {d.workdaysLeft} วันทำการ · {backLink}
@@ -109,6 +108,16 @@ export function DayOnePage({ newHireId }: { newHireId: string }) {
       </Box>
     </Box>
   );
+}
+
+/**
+ * หัวข้อสรุป 3 แบบ (decisions Phase 10 ข้อ 4): ติด / ไม่ติดแต่ยังต้องเตรียมให้ทัน / พร้อมครบ
+ * ตัวเลขเป็นจำนวนช่วง ไม่ใช่จำนวนงาน
+ */
+export function headline(d: Pick<DayOne, "newHireName" | "blockedSlots" | "atRiskSlots" | "slots">) {
+  if (d.blockedSlots > 0) return `ถึงวันแรก ${d.newHireName}จะติด ${d.blockedSlots} จาก ${d.slots.length} ช่วง`;
+  if (d.atRiskSlots > 0) return `ไม่ติดสักช่วง แต่ยังต้องเตรียมให้ทัน ${d.atRiskSlots} ช่วง`;
+  return `พร้อม ${d.slots.filter((s) => s.state === "ready").length} จาก ${d.slots.length} ช่วง`;
 }
 
 const stateText = { ready: "พร้อม", at_risk: "ยังทัน ถ้าเริ่มวันนี้", blocked: "ติด" } as const;
@@ -144,6 +153,9 @@ function TimeBar({ slots }: { slots: Slot[] }) {
 
 /** กล่องคนที่รอต้อนรับ: Buddy เป้าหมายสัปดาห์แรก งานชิ้นแรก */
 function PeopleBox({ d }: { d: DayOne }) {
+  // ชื่อ Buddy มาจากข้อมูลพื้นฐานของพนักงานใหม่ key เดียวกับ NewHireHeader และ BuddyPickerButton (ไม่ต้องแก้ API)
+  const detail = useQuery({ queryKey: ["new-hires", d.newHireId], queryFn: () => api<Detail>(`/new-hires/${d.newHireId}`) });
+  const buddyName = detail.data?.buddy?.name;
   return (
     <Paper variant="outlined" sx={{ p: 2, mb: 2 }}>
       <Typography sx={{ fontWeight: 600, mb: 1 }}>คนที่รอต้อนรับ</Typography>
@@ -151,7 +163,9 @@ function PeopleBox({ d }: { d: DayOne }) {
         {d.people.map((p) => (
           <Box component="li" key={p.code} sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
             <Typography sx={{ minWidth: 150 }}>{p.label}</Typography>
-            {p.ready ? <StateLabel state="ready" /> : <StateLabel state="at_risk" label="ยังไม่พร้อม" />}
+            {p.ready
+              ? <StateLabel state="ready" label={p.code === "buddy" && buddyName ? `พร้อม · ${buddyName}` : undefined} />
+              : <StateLabel state="at_risk" label="ยังไม่พร้อม" />}
             {!p.ready && (p.code === "buddy"
               ? <BuddyPickerButton newHireId={d.newHireId} />
               : <Typography variant="body2" color="text.secondary">รอ{p.waitingFor}</Typography>)}

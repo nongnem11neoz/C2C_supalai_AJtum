@@ -226,7 +226,7 @@ function CouponList() {
     <Box component="section">
       <Typography component="h2" variant="h6" sx={{ fontWeight: 600, mb: 1 }}>คูปองที่ออกไปแล้ว</Typography>
       <TextField
-        label="ค้นด้วยรหัสคูปอง" size="small" value={search} onChange={(e) => setSearch(e.target.value)}
+        label="ค้นด้วยรหัสรับของ" size="small" value={search} onChange={(e) => setSearch(e.target.value)}
         placeholder="เช่น C2C-7KQ2MX" sx={{ mb: 1.5, width: "100%", maxWidth: 320 }}
       />
       <Box aria-live="polite">

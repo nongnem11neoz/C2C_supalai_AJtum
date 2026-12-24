@@ -1,6 +1,6 @@
 "use client";
 import { Box, Paper, Typography } from "@mui/material";
-import { thaiDate } from "@/lib/date";
+import { probationDay, thaiDate } from "@/lib/date";
 import { ErrorState } from "@/components/ErrorState";
 import { LoadingState } from "@/components/LoadingState";
 import { StateLabel } from "@/components/StateLabel";
@@ -24,7 +24,7 @@ export function ProgressTimeline({ newHireId, title = "ความคืบห�
     <Paper variant="outlined" component="section" sx={{ p: 2, my: 2 }}>
       <Typography variant="h6" component="h2">{title}</Typography>
       <Typography color="text.secondary" sx={{ fontSize: 13 }}>
-        {p.dayNo >= 1 ? `วันที่ ${p.dayNo} ของ 119 · ` : ""}มีทั้งหมด {p.periods.length} รอบ
+        {p.dayNo >= 1 ? `${probationDay(p.dayNo)} · ` : ""}มีทั้งหมด {p.periods.length} รอบ
       </Typography>
       {withMilestones && (
         <Box sx={{ mt: 1 }}>

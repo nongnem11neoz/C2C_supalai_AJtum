@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Box, Button, Paper, Typography } from "@mui/material";
-import { thaiDate } from "@/lib/date";
+import { probationDay, thaiDate } from "@/lib/date";
 import { useMe } from "@/lib/session";
 import { ErrorState } from "@/components/ErrorState";
 import { LoadingState } from "@/components/LoadingState";
@@ -29,9 +29,12 @@ export function WhereYouAreCard() {
       <Typography variant="h6" component="h2">ตอนนี้คุณอยู่ตรงไหน</Typography>
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 2, mt: 1.5 }}>
         <Fact label="วันทำงาน">
-          {p.dayNo >= 1 ? (
+          {p.dayNo > 119 ? (
+            // ทดลองงานจบแล้ว ไม่นับวันต่อ
+            <Typography sx={{ fontSize: 23, fontWeight: 600 }}>ครบ 119 วันแล้ว</Typography>
+          ) : p.dayNo >= 1 ? (
             <>
-              <Typography sx={{ fontSize: 23, fontWeight: 600 }}>วันที่ {Math.min(p.dayNo, 119)} <Typography component="span" color="text.secondary">ของ 119</Typography></Typography>
+              <Typography sx={{ fontSize: 23, fontWeight: 600 }}>วันที่ {p.dayNo} <Typography component="span" color="text.secondary">ของ 119</Typography></Typography>
               <Typography color="text.secondary" sx={{ fontSize: 13 }}>รอบ {p.currentPeriodNo} จาก {p.periods.length} รอบ</Typography>
             </>
           ) : (

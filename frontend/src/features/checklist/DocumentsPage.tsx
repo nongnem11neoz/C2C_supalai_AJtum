@@ -22,7 +22,7 @@ export function DocumentsPage() {
   return (
     <Box component="section" sx={{ my: 2 }}>
       <Typography variant="h5" component="h1">เอกสารที่ต้องส่ง</Typography>
-      <Typography color="text.secondary" sx={{ mb: 2 }}>ต้นแบบนี้ไม่รับไฟล์จริง กดว่าส่งแล้วเมื่อส่งให้ HR เรียบร้อย</Typography>
+      <Typography color="text.secondary" sx={{ mb: 2 }}>ต้นแบบนี้ไม่รับไฟล์จริง กด "ฉันส่งแล้ว" เมื่อส่งให้ HR เรียบร้อย</Typography>
       {set.isError && <Alert severity="error" sx={{ mb: 2 }}>{set.error.message}</Alert>}
       {query.isPending ? <LoadingState /> : query.isError ? <ErrorState error={query.error} onRetry={() => query.refetch()} /> : (
         <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: 1 }}>
@@ -44,7 +44,7 @@ export function DocumentsPage() {
                 </Button>
               ) : (
                 <Button size="small" variant="contained" disabled={set.isPending} onClick={() => set.mutate({ code: d.code, submitted: true })}>
-                  ส่งแล้ว
+                  ฉันส่งแล้ว
                 </Button>
               )}
             </Paper>

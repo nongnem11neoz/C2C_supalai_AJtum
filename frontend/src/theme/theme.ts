@@ -30,5 +30,7 @@ export const theme = createTheme({
       defaultProps: { disableElevation: true },
       styleOverrides: { root: { textTransform: "none", borderRadius: 6 } },
     },
+    // ปุ่มปิดของ Alert ค่าเดิมของ MUI เป็นภาษาอังกฤษ "Close" โปรแกรมอ่านจอจะอ่านคำนี้
+    MuiAlert: { defaultProps: { closeText: "ปิด" } },
   },
 });

@@ -4,7 +4,7 @@ import { Box, Button, Paper, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api-client";
 import type { components } from "@/lib/api-types";
-import { thaiDate } from "@/lib/date";
+import { probationDay, thaiDate } from "@/lib/date";
 import { ErrorState } from "@/components/ErrorState";
 import { LoadingState } from "@/components/LoadingState";
 import { StateLabel } from "@/components/StateLabel";
@@ -33,7 +33,7 @@ export function ManagerNewHirePage({ newHireId }: { newHireId: string }) {
       <Box component="section" sx={{ my: 2 }}>
         <Typography variant="h5" component="h1">{d.name} <Typography component="span" color="text.secondary">({d.fullName})</Typography></Typography>
         <Typography color="text.secondary">
-          {d.position} · {d.started ? `วันที่ ${p.dayNo} ของ 119` : `เริ่มงาน ${thaiDate(d.startDate)}`}
+          {d.position} · {d.started ? probationDay(p.dayNo) : `เริ่มงาน ${thaiDate(d.startDate)}`}
           {p.nextTalk ? ` · คุยครั้งถัดไป ${nextTalkText(p.nextTalk)}` : ""}
         </Typography>
         <Typography color="text.secondary" sx={{ fontSize: 13 }}>ติดต่อ {d.email} · {d.phone}</Typography>
