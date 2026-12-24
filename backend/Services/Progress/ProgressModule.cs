@@ -5,6 +5,9 @@ public static class ProgressModule
 {
     public static IServiceCollection AddProgress(this IServiceCollection services)
     {
+        services.AddScoped<ProgressQueries>();
+        services.AddScoped<GoalService>();
+        services.AddScoped<CheckInService>();
         return services;
     }
 }

@@ -972,6 +972,385 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/new-hires/{id}/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProgressResponse"];
+                        "application/json": components["schemas"]["ProgressResponse"];
+                        "text/json": components["schemas"]["ProgressResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goal-suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    position: string;
+                    periodNo?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["GoalSuggestionView"][];
+                        "application/json": components["schemas"]["GoalSuggestionView"][];
+                        "text/json": components["schemas"]["GoalSuggestionView"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/periods/{id}/goals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GoalRequest"];
+                    "text/json": components["schemas"]["GoalRequest"];
+                    "application/*+json": components["schemas"]["GoalRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goals/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GoalRequest"];
+                    "text/json": components["schemas"]["GoalRequest"];
+                    "application/*+json": components["schemas"]["GoalRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goals/{id}/done": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GoalDoneRequest"];
+                    "text/json": components["schemas"]["GoalDoneRequest"];
+                    "application/*+json": components["schemas"]["GoalDoneRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/periods/{id}/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateRequest"];
+                    "text/json": components["schemas"]["UpdateRequest"];
+                    "application/*+json": components["schemas"]["UpdateRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/periods/{id}/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["FeedbackRequest"];
+                    "text/json": components["schemas"]["FeedbackRequest"];
+                    "application/*+json": components["schemas"]["FeedbackRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/periods/{id}/feedback/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/milestones/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["MilestoneRequest"];
+                    "text/json": components["schemas"]["MilestoneRequest"];
+                    "application/*+json": components["schemas"]["MilestoneRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -991,6 +1370,8 @@ export interface components {
             /** Format: date */
             doneOn: null | string;
         };
+        /** @enum {unknown} */
+        Cadence: "weekly" | "biweekly";
         ContactRef: {
             /** Format: uuid */
             id: string;
@@ -1097,9 +1478,45 @@ export interface components {
             remindedOn: null | string;
             inUse: boolean;
         };
+        FeedbackRequest: {
+            verdict: null | components["schemas"]["Verdict"];
+            message: string;
+            nextStep: null | string;
+        };
+        FeedbackView: {
+            verdict: components["schemas"]["Verdict"];
+            message: string;
+            nextStep: null | string;
+            /** Format: date */
+            givenOn: string;
+            /** Format: date */
+            readOn: null | string;
+        };
         FinishPreparationRequest: {
             /** Format: uuid */
             newHireId: string;
+        };
+        GoalDoneRequest: {
+            done: boolean;
+        };
+        GoalRequest: {
+            title: string;
+            doneWhen: string;
+            isFirstTask: boolean;
+        };
+        GoalSuggestionView: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            doneWhen: string;
+        };
+        GoalView: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            doneWhen: string;
+            isFirstTask: boolean;
+            done: boolean;
         };
         InboxItemResponse: {
             /** Format: uuid */
@@ -1130,6 +1547,19 @@ export interface components {
             verdict: components["schemas"]["Verdict"];
             /** Format: date */
             givenOn: string;
+        };
+        LatestFeedbackView: {
+            /** Format: uuid */
+            periodId: string;
+            /** Format: int32 */
+            periodNo: number;
+            verdict: components["schemas"]["Verdict"];
+            message: string;
+            nextStep: null | string;
+            /** Format: date */
+            givenOn: string;
+            /** Format: date */
+            readOn: null | string;
         };
         ManagerTask: {
             code: string;
@@ -1193,6 +1623,25 @@ export interface components {
             label: string;
             departmentName: null | string;
         };
+        /** @enum {unknown} */
+        MilestoneKind: "day_60" | "day_90" | "final";
+        MilestoneRequest: {
+            summary: string;
+            missing: null | string;
+        };
+        MilestoneView: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["MilestoneKind"];
+            /** Format: date */
+            dueOn: string;
+            /** Format: date */
+            opensOn: string;
+            /** Format: date */
+            heldOn: null | string;
+            summary: null | string;
+            missing: null | string;
+        };
         MockLoginRequest: {
             /** Format: uuid */
             userId: string;
@@ -1252,6 +1701,30 @@ export interface components {
             /** Format: int32 */
             preparedCount: number;
         };
+        NextTalk: {
+            kind: string;
+            /** Format: date */
+            on: string;
+            /** Format: int32 */
+            periodNo: null | number;
+        };
+        PeriodView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            no: number;
+            cadence: components["schemas"]["Cadence"];
+            /** Format: date */
+            startsOn: string;
+            /** Format: date */
+            dueOn: string;
+            hasStarted: boolean;
+            isOverdue: boolean;
+            canEditGoals: boolean;
+            goals: components["schemas"]["GoalView"][];
+            update: null | components["schemas"]["UpdateView"];
+            feedback: null | components["schemas"]["FeedbackView"];
+        };
         PersonRef: {
             /** Format: uuid */
             id: string;
@@ -1268,6 +1741,32 @@ export interface components {
             /** Format: date */
             startBy: string;
             isLate: boolean;
+        };
+        ProgressResponse: {
+            /** Format: uuid */
+            newHireId: string;
+            newHireName: string;
+            position: string;
+            /** Format: date */
+            today: string;
+            /** Format: date */
+            startDate: string;
+            /** Format: int32 */
+            dayNo: number;
+            /** Format: int32 */
+            daysLeft: number;
+            /** Format: int32 */
+            stage: number;
+            /** Format: int32 */
+            currentPeriodNo: number;
+            /** Format: int32 */
+            feedbackPeriodNo: number;
+            /** Format: date */
+            firstFeedbackOn: string;
+            latestFeedback: null | components["schemas"]["LatestFeedbackView"];
+            nextTalk: null | components["schemas"]["NextTalk"];
+            periods: components["schemas"]["PeriodView"][];
+            milestones: components["schemas"]["MilestoneView"][];
         };
         /** @enum {unknown} */
         SlotState: "ready" | "at_risk" | "blocked";
@@ -1306,6 +1805,16 @@ export interface components {
             /** Format: date */
             workaroundDoneOn: null | string;
             canEdit: boolean;
+        };
+        UpdateRequest: {
+            finished: string;
+            stuckWith: null | string;
+        };
+        UpdateView: {
+            finished: string;
+            stuckWith: null | string;
+            /** Format: date */
+            updatedOn: string;
         };
         /** @enum {unknown} */
         UserRole: "hr" | "manager" | "department" | "employee" | "new_hire";
