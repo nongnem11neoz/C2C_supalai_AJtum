@@ -37,4 +37,13 @@ public sealed class PeopleController(BuddyService buddies, PeopleService people)
         await people.NoOneToAskAsync(request.HelpTopicId!.Value, request.Note);
         return NoContent();
     }
+
+    /// <summary>เปิดหน้า "เรื่องนี้ถามใคร" แล้วบันทึกว่าอ่านคำตอบของ HR แล้ว</summary>
+    [HttpPost("me/no-one-to-ask/{id:guid}/read")]
+    [Authorize(Roles = Roles.NewHire)]
+    public async Task<IActionResult> MarkAnswerRead(Guid id)
+    {
+        await people.MarkAnswerReadAsync(id);
+        return NoContent();
+    }
 }

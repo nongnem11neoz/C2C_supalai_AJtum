@@ -37,6 +37,84 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["HrAlertView"][];
+                        "application/json": components["schemas"]["HrAlertView"][];
+                        "text/json": components["schemas"]["HrAlertView"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/alerts/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ResolveRequest"];
+                    "text/json": components["schemas"]["ResolveRequest"];
+                    "application/*+json": components["schemas"]["ResolveRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/mock-users": {
         parameters: {
             query?: never;
@@ -1128,6 +1206,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/me/no-one-to-ask/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/new-hires/{id}/progress": {
         parameters: {
             query?: never;
@@ -1526,13 +1639,19 @@ export interface components {
             /** Format: date */
             doneOn: null | string;
         };
+        /** @enum {unknown} */
+        AlertType: "feedback_overdue" | "no_buddy" | "no_one_to_ask";
         AskView: {
+            /** Format: uuid */
+            id: string;
             /** Format: date */
             sentOn: string;
             note: null | string;
             /** Format: date */
             answeredOn: null | string;
             answer: null | string;
+            /** Format: date */
+            answerReadOn: null | string;
         };
         BuddyCandidate: {
             /** Format: uuid */
@@ -1707,6 +1826,20 @@ export interface components {
             contact: null | components["schemas"]["PersonContact"];
             pending: null | components["schemas"]["AskView"];
             lastAnswered: null | components["schemas"]["AskView"];
+        };
+        HrAlertView: {
+            /** Format: uuid */
+            id: string;
+            type: components["schemas"]["AlertType"];
+            /** Format: uuid */
+            newHireId: string;
+            newHireName: string;
+            title: string;
+            suggestion: string;
+            /** Format: date */
+            createdOn: string;
+            helpTopicTitle: null | string;
+            privateNote: null | string;
         };
         InboxItemResponse: {
             /** Format: uuid */
@@ -1979,6 +2112,9 @@ export interface components {
             nextTalk: null | components["schemas"]["NextTalk"];
             periods: components["schemas"]["PeriodView"][];
             milestones: components["schemas"]["MilestoneView"][];
+        };
+        ResolveRequest: {
+            note: null | string;
         };
         /** @enum {unknown} */
         SlotState: "ready" | "at_risk" | "blocked";

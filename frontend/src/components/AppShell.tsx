@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Box, Button, Container, Typography } from "@mui/material";
 import { AlertBell } from "@/features/alerts/AlertBell";
+import { AnswerBell } from "@/features/people/NewAnswers";
 import { DemoBar } from "@/components/DemoBar";
 import { ErrorState } from "@/components/ErrorState";
 import { LoadingState } from "@/components/LoadingState";
@@ -71,6 +72,7 @@ function Header({ role, name }: { role: Role; name: string }) {
             C2C Onboarding
           </Typography>
           {(role === "hr" || role === "manager") && <AlertBell />}
+          {role === "new_hire" && <AnswerBell />}
           <Typography sx={{ fontSize: 13, color: "text.secondary" }}>{name}</Typography>
           <Button size="small" disabled={logout.isPending} onClick={() => logout.mutate()}>
             ออกจากระบบ

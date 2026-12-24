@@ -78,6 +78,21 @@ public sealed class PeopleService(AppDbContext db, NewHireAccess access, IClock 
         await tx.CommitAsync();
     }
 
+    /// <summary>
+    /// บันทึกว่าอ่านคำตอบของ HR แล้ว เฉพาะเรื่องของตัวเองที่ HR ตอบแล้ว อย่างอื่นตอบ 404 เพื่อไม่บอกว่ามีเรื่องนั้นอยู่
+    /// เรียกซ้ำได้ ไม่เปลี่ยนวันที่อ่านครั้งแรก
+    /// </summary>
+    public async Task MarkAnswerReadAsync(Guid askId)
+    {
+        var mine = await access.MineAsync(q => q.AsNoTracking());
+        var ask = await db.Alerts.FirstOrDefaultAsync(a =>
+            a.Id == askId && a.NewHireId == mine.Id && a.Type == AlertType.NoOneToAsk && a.ResolvedOn != null)
+            ?? throw AppErrors.NotFound();
+        if (ask.AnswerReadOn is not null) return;
+        ask.AnswerReadOn = clock.Today;
+        await db.SaveChangesAsync();
+    }
+
     /// <summary>คนที่กรอกไว้ในภารกิจ "รู้จักคนในทีม 3 คน" (SPEC ข้อ 8.8: people แต่ละคนมี name กับ topic) ยังไม่ทำได้รายการว่าง</summary>
     private async Task<List<KnownPerson>> KnownPeopleAsync(Guid newHireId)
     {
@@ -101,7 +116,8 @@ public sealed class PeopleService(AppDbContext db, NewHireAccess access, IClock 
 
     private static PersonContact ToContact(User u, bool isBuddy = false) => new(u.Id, u.Name, PeopleRules.Label(u, isBuddy), u.Contact);
 
-    private static AskView? ToAsk(Alert? a) => a is null ? null : new AskView(a.CreatedOn, a.PrivateNote, a.ResolvedOn, a.ResolutionNote);
+    private static AskView? ToAsk(Alert? a) =>
+        a is null ? null : new AskView(a.Id, a.CreatedOn, a.PrivateNote, a.ResolvedOn, a.ResolutionNote, a.AnswerReadOn);
 
     private static string ContactTypeName(ContactType t) => t switch
     {

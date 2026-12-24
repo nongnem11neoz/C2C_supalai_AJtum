@@ -1,24 +1,40 @@
 "use client";
-import { useState } from "react";
-import { Alert, Box, Button, Link as MuiLink, Paper, TextField, Typography } from "@mui/material";
+import { useEffect, useRef, useState } from "react";
+import { Alert, Box, Button, Link as MuiLink, Paper, Typography } from "@mui/material";
 import Link from "next/link";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { api, ApiError } from "@/lib/api-client";
+import { useQueryClient } from "@tanstack/react-query";
+import { api } from "@/lib/api-client";
 import { thaiDate } from "@/lib/date";
 import { LoadingState } from "@/components/LoadingState";
 import { ErrorState } from "@/components/ErrorState";
 import { StateLabel } from "@/components/StateLabel";
-import { usePeople, type HelpTopic } from "./peopleApi";
+import { topicAnchor, unreadAnswers, usePeople, type HelpTopic, type People } from "./peopleApi";
 import { PersonLine } from "./PeopleCard";
-
-const NOTE_MAX = 300;
+import { HelpBox } from "./HelpBox";
 
 /** หน้า /me/people: คนของคุณ เรื่องนี้ถามใคร และคนที่รู้จักแล้ว */
 export function PeoplePage() {
   const q = usePeople();
+  const newIds = useMarkAnswersRead(q.data);
+  const [help, setHelp] = useState({ open: false, topicId: "", sent: null as string | null });
+  const box = useRef<HTMLDivElement>(null);
+
+  // มาจากปุ่ม "ดูคำตอบ" (#topic-...) ตอนเปลี่ยนหน้าข้อมูลยังไม่มา จึงเลื่อนเองหลังโหลดเสร็จ
+  const loaded = !!q.data;
+  useEffect(() => {
+    if (!loaded || !window.location.hash.startsWith("#topic-")) return;
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start" });
+  }, [loaded]);
+
   if (q.isPending) return <LoadingState />;
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
   const d = q.data;
+
+  /** การ์ดหัวข้อ Buddy ที่ยังไม่มี Buddy เปิดฟอร์มเดียวกันโดยเลือกหัวข้อให้แล้ว และเลื่อนไปที่ฟอร์ม */
+  const askFor = (topicId: string) => {
+    setHelp({ open: true, topicId, sent: null });
+    requestAnimationFrame(() => box.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
 
   return (
     <Box sx={{ maxWidth: 720 }}>
@@ -31,8 +47,15 @@ export function PeoplePage() {
       </Paper>
 
       <Typography component="h2" variant="h6" sx={{ fontWeight: 600, mb: 1 }}>เรื่องนี้ถามใคร</Typography>
+      <HelpBox
+        ref={box} topics={d.topics} {...help}
+        onOpen={() => setHelp({ open: true, topicId: "", sent: null })}
+        onTopic={(topicId) => setHelp((h) => ({ ...h, topicId }))}
+        onClose={() => setHelp({ open: false, topicId: "", sent: null })}
+        onSent={(title) => setHelp({ open: false, topicId: "", sent: title })}
+      />
       <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: 1.5, mb: 3 }}>
-        {d.topics.map((t) => <TopicItem key={t.id} topic={t} />)}
+        {d.topics.map((t) => <TopicItem key={t.id} topic={t} isNew={!!t.lastAnswered && newIds.has(t.lastAnswered.id)} onAsk={askFor} />)}
       </Box>
 
       <Typography component="h2" variant="h6" sx={{ fontWeight: 600, mb: 1 }}>คนที่รู้จักแล้ว</Typography>
@@ -52,12 +75,33 @@ export function PeoplePage() {
   );
 }
 
-function TopicItem({ topic: t }: { topic: HelpTopic }) {
-  const [open, setOpen] = useState(false);
+/**
+ * เปิดหน้านี้แล้วถือว่าอ่านคำตอบของ HR แล้ว (ตัวเลขบนกระดิ่งและแถบหน้าแรกหาย)
+ * แต่จำไว้ว่าอันไหนเป็นของใหม่ ให้ป้าย "ใหม่" ค้างจนออกจากหน้า ส่งครั้งเดียวต่อคำตอบ ไม่วนซ้ำเมื่อข้อมูลโหลดใหม่
+ */
+function useMarkAnswersRead(people: People | undefined) {
+  const client = useQueryClient();
+  const [newIds, setNewIds] = useState<Set<string>>(() => new Set());
+  const sent = useRef(new Set<string>());
+
+  useEffect(() => {
+    const unread = unreadAnswers(people).filter((u) => !sent.current.has(u.askId));
+    if (unread.length === 0) return;
+    unread.forEach((u) => sent.current.add(u.askId));
+    setNewIds((s) => new Set([...s, ...unread.map((u) => u.askId)]));
+    // allSettled ไม่ reject เลย ถ้าบันทึกไม่สำเร็จหน้ายังใช้ต่อได้ กระดิ่งแค่ยังนับอยู่จนเปิดหน้านี้ครั้งหน้า
+    void Promise.allSettled(unread.map((u) => api(`/me/no-one-to-ask/${u.askId}/read`, "POST")))
+      .then(() => client.invalidateQueries({ queryKey: ["me-people"] }));
+  }, [people, client]);
+
+  return newIds;
+}
+
+function TopicItem({ topic: t, isNew, onAsk }: { topic: HelpTopic; isNew: boolean; onAsk: (topicId: string) => void }) {
   const noBuddy = t.contactType === "buddy" && !t.contact;
 
   return (
-    <Paper component="li" variant="outlined" sx={{ p: 2 }}>
+    <Paper component="li" id={topicAnchor(t.id)} variant="outlined" sx={{ p: 2, scrollMarginTop: 80 }}>
       <Typography sx={{ fontWeight: 600 }}>{t.title}</Typography>
       <Typography color="text.secondary" sx={{ fontSize: 13, mb: 1 }}>{t.hint}</Typography>
       {t.contact
@@ -69,60 +113,19 @@ function TopicItem({ topic: t }: { topic: HelpTopic }) {
 
       {t.lastAnswered && (
         <Alert severity="success" icon={false} sx={{ mb: 1 }}>
-          <Typography sx={{ fontSize: 14, overflowWrap: "anywhere" }}>
+          {isNew && <StateLabel state="ready" label="ใหม่" />}
+          <Typography sx={{ fontSize: 14, overflowWrap: "anywhere", mt: isNew ? 0.5 : 0 }}>
             HR ตอบ: {t.lastAnswered.answer} ({thaiDate(t.lastAnswered.answeredOn ?? "")})
           </Typography>
         </Alert>
       )}
-      {t.pending
-        ? <Box sx={{ display: "flex", gap: 1, alignItems: "center", flexWrap: "wrap" }}>
-            <StateLabel state="at_risk" label="ส่งให้ HR แล้ว รอคำตอบ" />
-            <Typography color="text.secondary" sx={{ fontSize: 13 }}>ส่งเมื่อ {thaiDate(t.pending.sentOn)}</Typography>
-          </Box>
-        : open
-          ? <AskForm topic={t} onClose={() => setOpen(false)} />
-          : <Button size="small" variant="text" onClick={() => setOpen(true)} sx={{ px: 0 }}>
-              {noBuddy ? "บอก HR" : "ไม่มีคนให้ถามเรื่องนี้"}
-            </Button>}
+      {t.pending && (
+        <Box sx={{ display: "flex", gap: 1, alignItems: "center", flexWrap: "wrap" }}>
+          <StateLabel state="at_risk" label="ส่งให้ HR แล้ว รอคำตอบ" />
+          <Typography color="text.secondary" sx={{ fontSize: 13 }}>ส่งเมื่อ {thaiDate(t.pending.sentOn)}</Typography>
+        </Box>
+      )}
+      {noBuddy && !t.pending && <Button size="small" variant="outlined" onClick={() => onAsk(t.id)}>ให้ HR ช่วย</Button>}
     </Paper>
-  );
-}
-
-/** ฟอร์มส่งถึง HR ข้อความไม่บังคับ บันทึกไม่ผ่านขึ้นข้อความในฟอร์มนี้ หน้าไม่เปลี่ยน */
-function AskForm({ topic, onClose }: { topic: HelpTopic; onClose: () => void }) {
-  const client = useQueryClient();
-  const [note, setNote] = useState("");
-  const tooLong = note.trim().length > NOTE_MAX;
-  const send = useMutation({
-    mutationFn: () => api("/me/no-one-to-ask", "POST", { helpTopicId: topic.id, note: note.trim() || null }),
-    // ส่งสำเร็จแล้วปิดฟอร์ม ไม่งั้นพอ HR ตอบและหน้าโหลดข้อมูลใหม่ ฟอร์มจะเด้งเปิดเองใต้หัวข้อนั้น
-    onSuccess: async () => {
-      onClose();
-      await client.invalidateQueries();
-    },
-  });
-  const fieldMsg = send.error instanceof ApiError ? send.error.fields?.note?.[0] : undefined;
-
-  return (
-    <Box component="form" onSubmit={(e) => { e.preventDefault(); if (!tooLong) send.mutate(); }}
-      sx={{ mt: 1, p: 1.5, borderRadius: 1, bgcolor: "action.hover" }}>
-      <Typography sx={{ fontSize: 14, mb: 1 }}>ส่งให้ HR ช่วยหาคนตอบเรื่อง &quot;{topic.title}&quot;</Typography>
-      <TextField
-        label="เล่าเพิ่มให้ HR (ไม่บังคับ)" value={note} onChange={(e) => setNote(e.target.value)}
-        multiline rows={3} fullWidth size="small"
-        error={tooLong || !!fieldMsg}
-        helperText={fieldMsg ?? `${note.trim().length}/${NOTE_MAX} ตัวอักษร`}
-      />
-      <Typography color="text.secondary" sx={{ fontSize: 13, mt: 1 }}>
-        HR เห็นข้อความนี้คนเดียว หัวหน้าไม่เห็น และไม่ใช้ประเมินทดลองงาน
-      </Typography>
-      {send.isError && !fieldMsg && <Alert severity="error" sx={{ mt: 1 }}>{send.error.message}</Alert>}
-      <Box sx={{ display: "flex", gap: 1, mt: 1, flexWrap: "wrap" }}>
-        <Button type="submit" variant="contained" size="small" disabled={tooLong || send.isPending}>
-          {send.isPending ? "กำลังส่ง..." : "ส่งให้ HR"}
-        </Button>
-        <Button size="small" onClick={onClose} disabled={send.isPending}>ยกเลิก</Button>
-      </Box>
-    </Box>
   );
 }

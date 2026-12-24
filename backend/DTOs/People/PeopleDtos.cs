@@ -19,8 +19,11 @@ public sealed record BuddyRequest([Required] Guid? UserId);
 /// <summary>คน 1 คนที่พนักงานใหม่ติดต่อได้ Label เช่น "ก้อง (ฝ่าย IT)", "มิ้นท์ (Buddy · Frontend Developer)"</summary>
 public sealed record PersonContact(Guid Id, string Name, string Label, string Contact);
 
-/// <summary>เรื่องที่พนักงานใหม่ส่งถึง HR 1 ครั้ง Note คือข้อความของพนักงานใหม่เอง Answer คือสิ่งที่ HR ตอบ (ยังไม่ตอบเป็น null)</summary>
-public sealed record AskView(DateOnly SentOn, string? Note, DateOnly? AnsweredOn, string? Answer);
+/// <summary>
+/// เรื่องที่พนักงานใหม่ส่งถึง HR 1 ครั้ง Note คือข้อความของพนักงานใหม่เอง Answer คือสิ่งที่ HR ตอบ (ยังไม่ตอบเป็น null)
+/// AnswerReadOn ว่างแต่มี Answer แล้ว แปลว่าเป็นคำตอบใหม่ที่ยังไม่ได้อ่าน (กระดิ่งของพนักงานใหม่นับจากตรงนี้)
+/// </summary>
+public sealed record AskView(Guid Id, DateOnly SentOn, string? Note, DateOnly? AnsweredOn, string? Answer, DateOnly? AnswerReadOn);
 
 /// <summary>
 /// 1 หัวข้อ ContactType เป็น "manager", "buddy" หรือ "user" Contact เป็น null เมื่อผูกกับ Buddy แต่ยังไม่มี Buddy

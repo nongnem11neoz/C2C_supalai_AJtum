@@ -17,4 +17,6 @@ public class Alert
     public DateOnly? ResolvedOn { get; set; }
     public Guid? ResolvedById { get; set; }
     public string? ResolutionNote { get; set; }
+    /// <summary>วันที่พนักงานใหม่เปิดอ่านคำตอบของ HR ใช้กับ no_one_to_ask เท่านั้น ว่างคือยังไม่ได้อ่าน</summary>
+    public DateOnly? AnswerReadOn { get; set; }
 }

@@ -5,8 +5,8 @@ public static class AlertsModule
 {
     public static IServiceCollection AddAlerts(this IServiceCollection services)
     {
-        // Phase 6 เปลี่ยนเป็นตัวจริง
-        services.AddScoped<IAlertEvaluator, NoAlertEvaluator>();
+        services.AddScoped<IAlertEvaluator, AlertEvaluator>();
+        services.AddScoped<AlertService>();
         return services;
     }
 }

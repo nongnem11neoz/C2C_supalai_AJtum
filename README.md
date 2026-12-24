@@ -149,3 +149,7 @@ dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Po
 | Backend API Health Check | http://localhost:5001/api/health |
 
 เปิดทั้งสอง Terminal ค้างไว้ระหว่างทำงาน และกด `Ctrl + C` ใน Terminal ที่ต้องการหยุด Server. ครั้งต่อไปไม่ต้องติดตั้ง Dependencies ใหม่ทุกครั้ง สามารถใช้ `dotnet run` และ `npm.cmd run dev` ในโฟลเดอร์ของแต่ละส่วนได้เลย
+
+## สิ่งที่ต้องทำก่อนใช้จริง
+
+- ตั้งงานให้เรียกตัวคิดแจ้งเตือน (`IAlertEvaluator.EvaluateAsync`) ของพนักงานใหม่ทุกคนทุกเช้า ตอนนี้แจ้งเตือนคิดใหม่เฉพาะตอนมีเหตุการณ์ในระบบ (รับพนักงานใหม่ เลือก Buddy ให้ฟีดแบ็ก เลื่อนวันเริ่มงาน) และตอนเลื่อนวันหรือเริ่มเดโมใหม่ ถ้าไม่มีใครกดอะไรเลย แจ้งเตือนที่ควรขึ้นตามวันจะยังไม่ขึ้น
